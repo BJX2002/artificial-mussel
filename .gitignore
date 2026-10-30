@@ -1,3 +1,5 @@
 blue-bay-site*.zip
 .DS_Store
 Thumbs.db
+.env.local
+.codex-key-tmp/

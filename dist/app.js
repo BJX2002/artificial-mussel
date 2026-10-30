@@ -17,10 +17,12 @@
   let speechCanSkip = false;
   let speechSkipTimer = null;
   let speechFallbackTimer = null;
+  let narrationAudio = null;
+  const VOICE_ASSETS = window.VOICE_ASSETS || {};
 
   const HANT = {
     title: "人工青口出動！", subtitle: "藍灣海洋監測任務", role: "小小海洋工程師",
-    homeTitle: "造一隻會替海水記日記的人工青口", homeLead: "親手組裝、放進海裡、帶回分析，再幫科學家決定下一步。", start: "接受藍灣任務", resume: "繼續任務", duration: "約 10 分鐘 · 適合小四至小五", uiLanguage: "介面", voiceLanguage: "語音", traditional: "繁中", simplified: "簡中", english: "English", mandarin: "普通話", cantonese: "粵語", voiceEnglish: "English",
+    homeTitle: "造一隻會替海水記日記的人工青口", homeLead: "親手組裝、放進海裡、帶回分析，再幫科學家決定下一步。", start: "接受藍灣任務", resume: "繼續任務", duration: "約 10 分鐘 · 適合小四至小五", uiLanguage: "介面", voiceLanguage: "語音", traditional: "繁中", simplified: "簡中", english: "English", mandarin: "普通話", cantonese: "粵語", voiceEnglish: "English", aiVoiceDisclosure: "固定女聲旁白 · AI 生成語音",
     back: "返回", home: "首頁", replay: "重聽", soundOn: "語音開啟", soundOff: "語音靜音", next: "繼續", mission: "任務", toolbox: "工具箱", samples: "樣本", collected: "已取得", locked: "等待回收",
     alertName: "藍灣的奇怪訊號", alertMission: "找出為甚麼需要長期監測", alertSpeaker: "研究站來訊", alert1: "河口曾出現奇怪的金屬訊號，但今天海水看起來很正常。", alert2: "只取一瓶水，只能看到那一刻，可能會錯過潮汐、暴雨或排放令金屬含量短暫升高或降低的變化。", alertQuestion: "有甚麼工具可以留在海裡，替我們記住幾星期的線索？", answerRadio: "拿起通訊器", alertReply: "我來造一隻人工青口！",
     lensName: "看不見的海水線索", lensMission: "用科學觀察鏡找線索", lensHint: "把觀察鏡拖到水樣上", lensFound: "找到了！海水看起來清澈，裡面仍可能有肉眼看不到的金屬。", heavyDefinition: "在這次任務中，「重金屬」是鉛、汞、鎘等金屬污染物的簡稱。它們可以天然存在，但人類活動也可能令環境中的含量升高。", lensMetal: "含量過高或接觸時間太長時，它們可能在生物體內累積，影響生長、活動、繁殖或神經系統。", metalScanTitle: "重金屬危害掃描", metalScanPrompt: "逐一按下 3 種金屬，看看它們可能怎樣影響生物。", metalPb: "鉛 Pb", metalHg: "汞 Hg", metalCd: "鎘 Cd", metalPbHarm: "鉛可以被貝類等水生生物吸收；含量過高時，可能影響生長和正常活動。", metalHgHarm: "某些形態的汞會在魚和貝類體內累積，還可能沿食物網增加，影響神經系統。", metalCdHarm: "水生生物長期接觸過量的鎘，生長、繁殖、發育和行為都可能受影響。", metalProgress: "已查看 {n}/3", metalReady: "3 種金屬已記錄，可以開始製作監測工具。", metalGuard: "記住：發現訊號 ≠ 已證明有危險。還要用儀器量度、和標準比較，並收集更多證據。", lensAction: "拖動觀察鏡", toBuild: "去工作台造工具",
@@ -36,7 +38,7 @@
 
   const EN = {
     title: "Artificial Mussel: Action!", subtitle: "Blue Bay monitoring mission", role: "Junior ocean engineer",
-    homeTitle: "Build an Artificial Mussel that remembers the sea", homeLead: "Build it, place it in the sea, analyse it in the lab, and help scientists choose their next step.", start: "Accept Blue Bay mission", resume: "Continue mission", duration: "About 10 minutes · Primary 4–5", uiLanguage: "Interface", voiceLanguage: "Voice", traditional: "繁中", simplified: "简中", english: "English", mandarin: "Mandarin", cantonese: "Cantonese", voiceEnglish: "English",
+    homeTitle: "Build an Artificial Mussel that remembers the sea", homeLead: "Build it, place it in the sea, analyse it in the lab, and help scientists choose their next step.", start: "Accept Blue Bay mission", resume: "Continue mission", duration: "About 10 minutes · Primary 4–5", uiLanguage: "Interface", voiceLanguage: "Voice", traditional: "繁中", simplified: "简中", english: "English", mandarin: "Mandarin", cantonese: "Cantonese", voiceEnglish: "English", aiVoiceDisclosure: "Consistent female narration · AI-generated voice",
     back: "Back", home: "Home", replay: "Replay", soundOn: "Narration on", soundOff: "Narration muted", next: "Continue", mission: "Mission", toolbox: "Toolbox", samples: "Samples", collected: "Collected", locked: "Waiting",
     alertName: "A strange signal in Blue Bay", alertMission: "Find out why long-term monitoring is needed", alertSpeaker: "Research station calling", alert1: "A strange metal signal appeared at the river mouth, but the water looks normal today.", alert2: "One bottle captures only one moment, so it may miss short-lived rises or falls in metal levels caused by tides, storms or discharges.", alertQuestion: "What tool could stay in the sea and remember several weeks of clues?", answerRadio: "Answer the radio", alertReply: "I will build an Artificial Mussel!",
     lensName: "Invisible clues in seawater", lensMission: "Use the science lens to find clues", lensHint: "Drag the science lens over the water sample", lensFound: "You found them! Clear-looking water may still contain metals our eyes cannot see.", heavyDefinition: "In this mission, heavy metals means metal pollutants such as lead, mercury and cadmium. They occur naturally, but human activity can raise their levels in the environment.", lensMetal: "At high levels or after long exposure, they may build up in organisms and affect growth, movement, reproduction or nervous systems.", metalScanTitle: "Heavy-metal impact scan", metalScanPrompt: "Open all three metal files to see how they may affect living things.", metalPb: "Lead Pb", metalHg: "Mercury Hg", metalCd: "Cadmium Cd", metalPbHarm: "Lead can be taken up by shellfish and other aquatic life. Too much may affect growth and normal activity.", metalHgHarm: "Some forms of mercury build up in fish and shellfish and can increase through food webs, affecting nervous systems.", metalCdHarm: "Long exposure to too much cadmium may affect aquatic animals' growth, reproduction, development and behaviour.", metalProgress: "Viewed {n}/3", metalReady: "All three metal files are recorded. You can build the monitoring tool.", metalGuard: "Remember: detecting a signal does not prove danger. Scientists must measure it, compare it with standards and collect more evidence.", lensAction: "Drag the science lens", toBuild: "Build the tool",
@@ -240,7 +242,7 @@
 
   function renderHome() {
     const c = copy();
-    return `<section class="g3-home"><img src="assets/blue-bay-mission.png" alt="Blue Bay"><div class="home-tint"></div><div class="home-ticket"><span class="role-sticker">⚙ ${c.role}</span><h1>${c.homeTitle}</h1><p>${c.homeLead}</p><div class="verb-route"><span><b>1</b>${c.stageKnow}</span><i>→</i><span><b>2</b>${c.stageBuild}</span><i>→</i><span><b>3</b>${c.stageMonitor}</span><i>→</i><span><b>4</b>${c.stageAnalyse}</span><i>→</i><span><b>5</b>${c.stageDecide}</span></div><div class="home-settings"><fieldset><legend>${c.uiLanguage}</legend><div>${localeRadio("ui-locale", "zh-Hant", c.traditional, state.uiLocale === "zh-Hant")}${localeRadio("ui-locale", "zh-Hans", c.simplified, state.uiLocale === "zh-Hans")}${localeRadio("ui-locale", "en", c.english, state.uiLocale === "en")}</div></fieldset><fieldset><legend>${c.voiceLanguage}</legend><div>${localeRadio("voice-locale", "zh-CN", c.mandarin, state.voiceLocale === "zh-CN")}${localeRadio("voice-locale", "zh-HK", c.cantonese, state.voiceLocale === "zh-HK")}${localeRadio("voice-locale", "en-US", c.voiceEnglish, state.voiceLocale === "en-US")}</div></fieldset><fieldset><legend>${c.voiceSpeed}</legend><div>${localeRadio("voice-rate", "0.8", c.speedSlow, state.voiceRate === .8)}${localeRadio("voice-rate", "1", c.speedNormal, state.voiceRate === 1)}${localeRadio("voice-rate", "1.2", c.speedFast, state.voiceRate === 1.2)}</div></fieldset></div><footer><small>${c.duration}</small><button class="game-button primary next-target" data-action="new-game">${c.start} →</button></footer></div></section>`;
+    return `<section class="g3-home"><img src="assets/blue-bay-mission.png" alt="Blue Bay"><div class="home-tint"></div><div class="home-ticket"><span class="role-sticker">⚙ ${c.role}</span><h1>${c.homeTitle}</h1><p>${c.homeLead}</p><div class="verb-route"><span><b>1</b>${c.stageKnow}</span><i>→</i><span><b>2</b>${c.stageBuild}</span><i>→</i><span><b>3</b>${c.stageMonitor}</span><i>→</i><span><b>4</b>${c.stageAnalyse}</span><i>→</i><span><b>5</b>${c.stageDecide}</span></div><div class="home-settings"><fieldset><legend>${c.uiLanguage}</legend><div>${localeRadio("ui-locale", "zh-Hant", c.traditional, state.uiLocale === "zh-Hant")}${localeRadio("ui-locale", "zh-Hans", c.simplified, state.uiLocale === "zh-Hans")}${localeRadio("ui-locale", "en", c.english, state.uiLocale === "en")}</div></fieldset><fieldset><legend>${c.voiceLanguage}</legend><div>${localeRadio("voice-locale", "zh-CN", c.mandarin, state.voiceLocale === "zh-CN")}${localeRadio("voice-locale", "zh-HK", c.cantonese, state.voiceLocale === "zh-HK")}${localeRadio("voice-locale", "en-US", c.voiceEnglish, state.voiceLocale === "en-US")}</div><small class="ai-voice-note">${c.aiVoiceDisclosure}</small></fieldset><fieldset><legend>${c.voiceSpeed}</legend><div>${localeRadio("voice-rate", "0.8", c.speedSlow, state.voiceRate === .8)}${localeRadio("voice-rate", "1", c.speedNormal, state.voiceRate === 1)}${localeRadio("voice-rate", "1.2", c.speedFast, state.voiceRate === 1.2)}</div></fieldset></div><footer><small>${c.duration}</small><button class="game-button primary next-target" data-action="new-game">${c.start} →</button></footer></div></section>`;
   }
 
   function renderMentorBubble(speaker, lines, action = "") {
@@ -356,24 +358,25 @@
 
   function narration() {
     const c = copy();
-    if (state.scene === "ALERT") return state.radioAnswered ? [{key:"alert-1",text:c.alert1},{key:"alert-2",text:c.alert2},{key:"alert-3",text:c.alertQuestion}] : [];
-    if (state.scene === "WHY") return [{key:"why-title",text:c.whyTitle},{key:"why-intro",text:c.whyIntro},{key:"buoy-title",text:c.buoyRoleTitle},{key:"buoy-body",text:c.buoyRoleBody},{key:"mussel-title",text:c.musselRoleTitle},{key:"mussel-body",text:c.musselRoleBody},{key:"role-rule",text:c.roleRule}];
+    if (state.scene === "ALERT") return state.radioAnswered ? [{key:"alert-1",audioKey:"alert1",text:c.alert1},{key:"alert-2",audioKey:"alert2",text:c.alert2},{key:"alert-3",audioKey:"alertQuestion",text:c.alertQuestion}] : [];
+    if (state.scene === "WHY") return [{key:"why-title",audioKey:"whyTitle",text:c.whyTitle},{key:"why-intro",audioKey:"whyIntro",text:c.whyIntro},{key:"buoy-title",audioKey:"buoyRoleTitle",text:c.buoyRoleTitle},{key:"buoy-body",audioKey:"buoyRoleBody",text:c.buoyRoleBody},{key:"mussel-title",audioKey:"musselRoleTitle",text:c.musselRoleTitle},{key:"mussel-body",audioKey:"musselRoleBody",text:c.musselRoleBody},{key:"role-rule",audioKey:"roleRule",text:c.roleRule}];
     if (state.scene === "LENS") {
-      if (!state.lensFound) return [{key:0,text:c.lensHint}];
+      if (!state.lensFound) return [{key:0,audioKey:"lensHint",text:c.lensHint}];
       const file = knowledgeFiles()[Math.max(0,Math.min(3,state.knowledgePage))];
-      return [{key:"knowledge-title",text:file.title},{key:"knowledge-body",text:file.body},{key:"knowledge-key",text:file.key}];
+      const prefixes = ["filePb","fileHg","fileCd","fileRad"]; const prefix = prefixes[Math.max(0,Math.min(3,state.knowledgePage))];
+      return [{key:"knowledge-title",audioKey:`${prefix}Title`,text:file.title},{key:"knowledge-body",audioKey:`${prefix}Definition`,text:file.body},{key:"knowledge-key",audioKey:`${prefix}Key`,text:file.key}];
     }
-    if (state.scene === "BUILD") return [{key:"build-title",text:c.buildTitle},{key:"build-lead",text:c.buildLead}];
-    if (state.scene === "FLOW") return state.flowDone ? [] : [{key:"flow-title",text:c.flowTitle},{key:"flow-water",text:c.flowWater},{key:"flow-capture",text:c.flowCapture},{key:"flow-wait",text:c.flowWait},{key:"flow-power",text:c.flowNoPower}];
-    if (state.scene === "DEPLOY") return [{key:"deploy",text:state.deployments.length === 0 ? c.deployRiver : state.deployments.length === 1 ? c.deployReserve : state.deployments.length === 2 ? c.deployThird : c.allDeployed}];
+    if (state.scene === "BUILD") return [{key:"build-title",audioKey:"buildTitle",text:c.buildTitle},{key:"build-lead",audioKey:"buildLead",text:c.buildLead}];
+    if (state.scene === "FLOW") return state.flowDone ? [] : [{key:"flow-title",audioKey:"flowTitle",text:c.flowTitle},{key:"flow-water",audioKey:"flowWater",text:c.flowWater},{key:"flow-capture",audioKey:"flowCapture",text:c.flowCapture},{key:"flow-wait",audioKey:"flowWait",text:c.flowWait},{key:"flow-power",audioKey:"flowNoPower",text:c.flowNoPower}];
+    if (state.scene === "DEPLOY") { const keys=["deployRiver","deployReserve","deployThird","allDeployed"]; const key=keys[Math.min(3,state.deployments.length)]; return [{key:"deploy",audioKey:key,text:c[key]}]; }
     if (state.scene === "TIME") {
-      if (state.week >= 4 && !state.stormHandled) return [{key:"storm-title",text:c.stormTitle},{key:"storm-question",text:c.stormChoiceHint}];
-      return [{key:"time",text:c[`timeObservation${state.week}`] || c.timeObservation8}];
+      if (state.week >= 4 && !state.stormHandled) return [{key:"storm-title",audioKey:"stormTitle",text:c.stormTitle},{key:"storm-question",audioKey:"stormChoiceHint",text:c.stormChoiceHint}];
+      const key=`timeObservation${state.week}`; return [{key:"time",audioKey:c[key]?key:"timeObservation8",text:c[key] || c.timeObservation8}];
     }
-    if (state.scene === "LAB") return [{key:"lab",text:c.labTitle}];
-    if (state.scene === "EVIDENCE") return [{key:"evidence",text:state.evidencePlaced.length >= 3 ? c.chooseHighest : c.evidenceTitle}];
-    if (state.scene === "DECISION") return state.priorityOrder.length >= state.results.length ? [{key:"plan",text:c.followupTitle}] : [{key:"priority-title",text:c.priorityTitle},{key:"priority-prompt",text:c.priorityPrompt}];
-    if (state.scene === "COMPLETE") return [{key:"complete-title",text:c.completeTitle},{key:"complete-lead",text:c.completeLead}];
+    if (state.scene === "LAB") return [{key:"lab",audioKey:"labTitle",text:c.labTitle}];
+    if (state.scene === "EVIDENCE") { const key=state.evidencePlaced.length >= 3 ? "chooseHighest" : "evidenceTitle"; return [{key:"evidence",audioKey:key,text:c[key]}]; }
+    if (state.scene === "DECISION") return state.priorityOrder.length >= state.results.length ? [{key:"plan",audioKey:"followupTitle",text:c.followupTitle}] : [{key:"priority-title",audioKey:"priorityTitle",text:c.priorityTitle},{key:"priority-prompt",audioKey:"priorityPrompt",text:c.priorityPrompt}];
+    if (state.scene === "COMPLETE") return [{key:"complete-title",audioKey:"completeTitle",text:c.completeTitle},{key:"complete-lead",audioKey:"completeLead",text:c.completeLead}];
     return [];
   }
   function clearSpeech() { document.querySelectorAll(".is-speaking").forEach(el => el.classList.remove("is-speaking")); }
@@ -405,6 +408,7 @@
     speechRun += 1;
     if (speechFallbackTimer) clearTimeout(speechFallbackTimer);
     speechFallbackTimer = null;
+    if (narrationAudio) { narrationAudio.pause(); narrationAudio.currentTime = 0; narrationAudio = null; }
     if ("speechSynthesis" in window) speechSynthesis.cancel();
     clearSpeech();
     if (unlock) setNarrationGuard(false);
@@ -458,56 +462,60 @@
   }
   async function speak(chunks = narration(), feedback = false) {
     cancelSpeech(true); const run = speechRun;
-    const segments = chunks.map((chunk,index) => typeof chunk === "string" ? {key:index,text:chunk} : chunk).filter(segment => segment?.text);
-    if (!("speechSynthesis" in window) || state.voiceMuted || !segments.length) return;
+    const segments = chunks.map((chunk,index) => typeof chunk === "string" ? {key:index,audioKey:"",text:chunk} : {...chunk,audioKey:chunk.audioKey || chunk.key}).filter(segment => segment?.text);
+    if (state.voiceMuted || !segments.length) return;
     if (!feedback) setNarrationGuard(true);
     const requestedLocale = state.voiceLocale;
-    const voices = await waitForSpeechVoices(requestedLocale);
-    if (run !== speechRun || state.voiceMuted) { if (!feedback) setNarrationGuard(false); return; }
-    const selectedVoice = pickSpeechVoice(voices,requestedLocale);
-    if (requestedLocale.toLowerCase() === "zh-hk" && !selectedVoice) {
-      setNarrationGuard(false);
-      const notice = document.createElement("div"); notice.className = "voice-notice"; notice.textContent = copy().voiceUnavailable;
-      document.querySelector(".g3-shell")?.append(notice); setTimeout(() => notice.remove(),4000);
-      return;
-    }
     let index = 0;
-    const next = () => {
+    const next = async () => {
       if (run !== speechRun || index >= segments.length) { clearSpeech(); if (!feedback) setNarrationGuard(false); return; }
       clearSpeech();
       const segment = segments[index];
       const target = feedback ? document.querySelector("[data-feedback]") : document.querySelector(`[data-speech="${segment.key}"]`);
       target?.classList.add("is-speaking");
+      let finished = false;
+      const finish = () => { if (finished) return; finished = true; if (speechFallbackTimer) clearTimeout(speechFallbackTimer); speechFallbackTimer = null; if (narrationAudio) { narrationAudio.onended = null; narrationAudio.onerror = null; narrationAudio = null; } index += 1; next(); };
+      const asset = VOICE_ASSETS[requestedLocale]?.[segment.audioKey];
+      if (asset) {
+        const audio = new Audio(asset); narrationAudio = audio; audio.preload = "auto"; audio.playbackRate = state.voiceRate; audio.preservesPitch = true;
+        audio.onended = finish; audio.onerror = finish;
+        speechFallbackTimer = setTimeout(finish,30000);
+        try { await audio.play(); } catch (_) { finish(); }
+        return;
+      }
+      if (!("speechSynthesis" in window)) { finish(); return; }
+      const voices = await waitForSpeechVoices(requestedLocale);
+      if (run !== speechRun || state.voiceMuted) { finish(); return; }
+      const selectedVoice = pickSpeechVoice(voices,requestedLocale);
+      if (requestedLocale.toLowerCase() === "zh-hk" && !selectedVoice) { finish(); return; }
       const u = new SpeechSynthesisUtterance(segment.text); u.lang = selectedVoice?.lang || requestedLocale; u.rate = state.voiceRate;
       u.voice = selectedVoice;
-      let finished = false;
-      const finish = () => { if (finished) return; finished = true; if (speechFallbackTimer) clearTimeout(speechFallbackTimer); speechFallbackTimer = null; index += 1; next(); };
       u.onend = u.onerror = finish;
       speechFallbackTimer = setTimeout(finish,Math.min(18000,Math.max(5500,segment.text.length * 190)));
       try { speechSynthesis.speak(u); } catch (_) { finish(); }
     };
     next();
   }
-  function speakFeedback(text) { speak([text], true); }
-  function go(scene, record = true) { if (!SCENES.includes(scene)) return; cancelSpeech(true); if (record && state.scene !== scene) state.history = [...state.history,state.scene].slice(-20); state.scene = scene; state.hint = ""; state.feedback = ""; persist(); render(); setTimeout(() => speak(),100); }
+  function speakFeedback(text, audioKey = "") { speak([{key:"feedback",audioKey,text}], true); }
+  function go(scene, record = true) { if (!SCENES.includes(scene)) return; cancelSpeech(true); if (record && state.scene !== scene) state.history = [...state.history,state.scene].slice(-20); state.scene = scene; state.hint = ""; state.feedback = ""; persist(); render(); speak(); }
   function back() { cancelSpeech(true); const history = [...state.history]; const previous = history.pop() || "HOME"; state.history = history; state.scene = previous; persist(); render(); }
   function installPart(index) {
     const c = copy();
-    if (index !== state.buildStep) { state.hint = c.wrongPart; persist(); render(); speakFeedback(state.hint); return; }
+    if (index !== state.buildStep) { state.hint = c.wrongPart; persist(); render(); speakFeedback(state.hint,"wrongPart"); return; }
     state.buildStep += 1; state.hint = ""; persist(); render();
   }
   function deployTo(site) {
     const c = copy(); const index = state.deployments.length;
     if (state.deploymentAnimating) return;
     const valid = index === 0 ? site === "RIV" : index === 1 ? site === "RES" : index === 2 ? ["HAR","OFF"].includes(site) : false;
-    if (!valid) { state.hint = c.wrongSite; persist(); render(); speakFeedback(state.hint); return; }
+    if (!valid) { state.hint = c.wrongSite; persist(); render(); speakFeedback(state.hint,"wrongSite"); return; }
     state.deploymentAnimating = site; state.hint = ""; render();
-    timer = setTimeout(() => { state.deployments.push(site); if (index === 2) state.thirdSite = site; state.deploymentAnimating = ""; persist(); render(); speakFeedback(`${c.deployed}：${locName(site)}`); },3000);
+    timer = setTimeout(() => { state.deployments.push(site); if (index === 2) state.thirdSite = site; state.deploymentAnimating = ""; persist(); render(); speakFeedback(c.deployed,"deployed"); },3000);
   }
   function startScan() {
     if (state.labPhase !== "extracted") return;
     state.labPhase = "scanning"; persist(); render();
-    timer = setTimeout(() => { const id = currentSampleId(); if (!state.results.some(item => item.id === id)) state.results.push({id,level:signalLevel(id)}); state.labPhase = "result"; persist(); render(); speakFeedback(copy().labResult); },1800);
+    timer = setTimeout(() => { const id = currentSampleId(); if (!state.results.some(item => item.id === id)) state.results.push({id,level:signalLevel(id)}); state.labPhase = "result"; persist(); render(); speakFeedback(copy().labResult,"labResult"); },1800);
   }
   function startBatchAnalysis() {
     if (state.results.length !== 1 || state.batchPhase) return;
@@ -515,7 +523,7 @@
     timer = setTimeout(() => {
       const first = remaining[0]; if (first && !state.results.some(item => item.id === first)) state.results.push({ id:first, level:signalLevel(first) }); render();
       timer = setTimeout(() => {
-        const second = remaining[1]; if (second && !state.results.some(item => item.id === second)) state.results.push({ id:second, level:signalLevel(second) }); state.batchPhase = "done"; render(); speakFeedback(copy().allResults);
+        const second = remaining[1]; if (second && !state.results.some(item => item.id === second)) state.results.push({ id:second, level:signalLevel(second) }); state.batchPhase = "done"; render(); speakFeedback(copy().allResults,"allResults");
       },1200);
     },1200);
   }
@@ -541,7 +549,7 @@
     if (action === "home") { cancelSpeech(true); state = freshState({uiLocale:state.uiLocale,voiceLocale:state.voiceLocale,voiceMuted:state.voiceMuted,voiceRate:state.voiceRate}); persist(); render(); }
     if (action === "goto") go(button.dataset.scene);
     if (action === "back") back();
-    if (action === "answer-radio") { state.radioAnswered=true;persist();render();setTimeout(()=>speak(),100); }
+    if (action === "answer-radio") { state.radioAnswered=true;persist();render();speak(); }
     if (action === "skip-narration") cancelSpeech(true);
     if (action === "voice-toggle") { state.voiceMuted=!state.voiceMuted; persist(); cancelSpeech(true); render(); if(!state.voiceMuted) speak(); }
     if (action === "voice-replay") speak();
@@ -551,18 +559,18 @@
     if (action === "install-part") installPart(Number(button.dataset.part));
     if (action === "component-focus") { const id=button.dataset.component;state.componentFocus=id;if(!state.componentVisited.includes(id))state.componentVisited.push(id);persist();render(); }
     if (action === "choose-mark") { state.deviceMark=button.dataset.mark; persist(); render(); }
-    if (action === "run-flow") { state.flowRunning=true; persist(); render(); timer=setTimeout(()=>{state.flowRunning=false;state.flowDone=true;persist();render();speakFeedback(copy().flowDone);},3200); }
+    if (action === "run-flow") { state.flowRunning=true; persist(); render(); timer=setTimeout(()=>{state.flowRunning=false;state.flowDone=true;persist();render();speakFeedback(copy().flowDone,"flowDone");},3200); }
     if (action === "deploy-site") deployTo(button.dataset.site);
     if (action === "advance-week") { state.week=Math.min(8,state.week+2); persist(); render(); }
-    if (action === "storm-choice") { const value=button.dataset.value;if(value==="record"){state.stormHandled=true;state.stormFeedback=c.stormGood;}else if(value==="early"){state.stormFeedback=c.stormEarlyFeedback;}else{state.stormFeedback=c.stormMoveFeedback;}persist();render();speakFeedback(state.stormFeedback); }
+    if (action === "storm-choice") { const value=button.dataset.value;let audioKey="stormMoveFeedback";if(value==="record"){state.stormHandled=true;state.stormFeedback=c.stormGood;audioKey="stormGood";}else if(value==="early"){state.stormFeedback=c.stormEarlyFeedback;audioKey="stormEarlyFeedback";}else{state.stormFeedback=c.stormMoveFeedback;}persist();render();speakFeedback(state.stormFeedback,audioKey); }
     if (action === "lab-open" && state.labPhase === "sealed") { state.labPhase="opened";persist();render(); }
     if (action === "lab-extract" && state.labPhase === "opened") { state.labPhase="extracted";persist();render(); }
     if (action === "lab-insert") startScan();
     if (action === "batch-analysis") startBatchAnalysis();
     if (action === "place-evidence") placeEvidence(button.dataset.site);
-    if (action === "select-highest") { if(button.dataset.site==="RIV"){state.highestSelected=true;state.hint=c.highestGood;}else state.hint=c.highestWrong;persist();render();speakFeedback(state.hint); }
-    if (action === "choose-priority") { const ordered=[...state.results].sort((a,b)=>b.level-a.level||a.id.localeCompare(b.id));const expected=ordered[state.priorityOrder.length]?.id;if(button.dataset.site===expected){state.priorityOrder.push(expected);state.feedback=state.priorityOrder.length>=ordered.length?c.priorityDone:c.priorityCorrect;}else state.feedback=c.priorityWrong;persist();render();speakFeedback(state.feedback); }
-    if (action === "choose-plan") { const value=button.dataset.value;state.decision=value;state.feedback=value==="more"?c.decisionGood:value==="declare"?c.decisionWrongDeclare:c.decisionWrongStop;persist();render();speakFeedback(state.feedback); }
+    if (action === "select-highest") { const good=button.dataset.site==="RIV";if(good){state.highestSelected=true;state.hint=c.highestGood;}else state.hint=c.highestWrong;persist();render();speakFeedback(state.hint,good?"highestGood":"highestWrong"); }
+    if (action === "choose-priority") { const ordered=[...state.results].sort((a,b)=>b.level-a.level||a.id.localeCompare(b.id));const expected=ordered[state.priorityOrder.length]?.id;let audioKey="priorityWrong";if(button.dataset.site===expected){state.priorityOrder.push(expected);const done=state.priorityOrder.length>=ordered.length;state.feedback=done?c.priorityDone:c.priorityCorrect;audioKey=done?"priorityDone":"priorityCorrect";}else state.feedback=c.priorityWrong;persist();render();speakFeedback(state.feedback,audioKey); }
+    if (action === "choose-plan") { const value=button.dataset.value;state.decision=value;const audioKey=value==="more"?"decisionGood":value==="declare"?"decisionWrongDeclare":"decisionWrongStop";state.feedback=c[audioKey];persist();render();speakFeedback(state.feedback,audioKey); }
     if (action === "open-science") openScience();
     if (action === "close-science") scienceDialog.close();
     if (action === "restart") { cancelSpeech(true);state=freshState({uiLocale:state.uiLocale,voiceLocale:state.voiceLocale,voiceMuted:state.voiceMuted,voiceRate:state.voiceRate});persist();render(); }
