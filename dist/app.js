@@ -74,6 +74,7 @@
     fileRadTitle: "放射性物質｜需要合適材料與專門儀器", fileRadDefinition: "某些形態的鈾、鍶和銫會放出看不見的輻射。人工青口可用合適材料收集線索，回收後再由專門儀器量度。", fileRadKey: "人工青口負責收集，不會自行判斷危險，也不會清除污染。",
     componentExploreProgress: "部件探索 {n}/4", componentExploreReady: "四個部件都認識了！現在替 AM-01 選一個標記。", componentExplorePrompt: "四個編號都在發光。逐一點擊，看看每個部件負責甚麼。",
     routeFromStation: "研究站碼頭 → 河口", routeFromRiver: "河口 → 保護區", routeFromReserve: "保護區 → 第三監測點", boatLaunching: "研究船沿調查路線出發", boatDropping: "到達監測點，正在放下人工青口",
+    mapRegionTitle: "藍灣群島 · 第一監測區", mapRegionSubtitle: "虛構教學海圖",
     stormEarly: "現在回收河口裝置，提早分析", stormMove: "把保護區裝置移到河口，加強收集", stormKeep: "記錄暴雨；三個地點按原計劃完成相同監測時間", stormEarlyFeedback: "提早回收會令河口只監測四星期，不能和其他八星期樣本公平比較。", stormMoveFeedback: "移走保護區裝置，就失去原本的比較地點。先保持設計，再記錄暴雨。", stormGood: "好選擇！記錄暴雨，同時保持相同地點和監測時間，之後才能公平比較。",
     clueBoardTitle: "人工青口的海水日記", weekAction: "推進兩星期", stormChoiceHint: "三個方案都看似有用；想一想哪個能保留公平比較。",
     evidenceTitle: "把三份調查檔案釘回正確地點", placeHint: "拖動紙張到相同地點；點擊紙張也可以自動歸檔。", evidenceFile: "藍灣調查檔案", evidenceStamp: "儀器分析完成", evidenceFiled: "已釘到地圖", chooseHighest: "三份檔案都已釘好。哪一個地點的訊號較高？", evidenceReady: "三份檔案已歸位，現在比較訊號格。",
@@ -119,6 +120,7 @@
     fileRadTitle: "Radioactive substances | Need suitable materials and instruments", fileRadDefinition: "Some forms of uranium, strontium and caesium emit invisible radiation. Suitable materials collect clues for specialist instruments to measure after retrieval.", fileRadKey: "The Artificial Mussel collects; it does not judge danger or remove pollution.",
     componentExploreProgress: "Parts explored {n}/4", componentExploreReady: "You know all four parts. Choose a mark for AM-01.", componentExplorePrompt: "All four numbers are glowing. Open each one to learn its job.",
     routeFromStation: "Research dock → river mouth", routeFromRiver: "River mouth → reserve", routeFromReserve: "Reserve → third site", boatLaunching: "Research boat following the survey route", boatDropping: "At the site: lowering the Artificial Mussel",
+    mapRegionTitle: "BLUE BAY ARCHIPELAGO · ZONE 01", mapRegionSubtitle: "FICTIONAL LEARNING CHART",
     stormEarly: "Retrieve the river-mouth device now and analyse early", stormMove: "Move the reserve device to the river mouth", stormKeep: "Record the storm; keep all sites for the same monitoring time", stormEarlyFeedback: "Early retrieval gives the river sample only four weeks, so it cannot be fairly compared with eight-week samples.", stormMoveFeedback: "Moving the reserve device removes the comparison site. Keep the design and record the storm.", stormGood: "Good choice. Record the storm and keep the same sites and duration for a fair comparison.",
     clueBoardTitle: "The Artificial Mussel's sea diary", weekAction: "Advance two weeks", stormChoiceHint: "Each plan sounds useful. Which one preserves a fair comparison?",
     evidenceTitle: "Pin the three investigation files to their sites", placeHint: "Drag each paper to the matching site. You can also click to file it automatically.", evidenceFile: "Blue Bay investigation file", evidenceStamp: "Instrument analysis complete", evidenceFiled: "Pinned to map", chooseHighest: "All files are pinned. Which site has the higher signal?", evidenceReady: "The three files are in place. Compare their signal blocks.",
@@ -303,7 +305,24 @@
     const routes = `${deployed.includes("RIV") || state.deploymentAnimating === "RIV" ? routePath(state.deploymentAnimating === "RIV" ? "active" : "complete","M130 110 Q230 65 350 205") : ""}${deployed.includes("RES") || state.deploymentAnimating === "RES" ? routePath(state.deploymentAnimating === "RES" ? "active" : "complete","M350 205 Q570 65 790 165") : ""}${deployed.some(id=>["HAR","OFF"].includes(id)) || ["HAR","OFF"].includes(state.deploymentAnimating) ? routePath(state.deploymentAnimating ? "active" : "complete",(state.deploymentAnimating || deployed.find(id=>["HAR","OFF"].includes(id))) === "HAR" ? "M790 165 Q900 390 735 550" : "M790 165 Q485 395 155 550") : ""}`;
     const leg = expectedIndex + 1; const routeLabel = leg === 1 ? c.routeFromStation : leg === 2 ? c.routeFromRiver : c.routeFromReserve;
     const telemetry = `<svg class="telemetry-line" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true"><path d="M282 255 Q205 155 135 110"/></svg><div class="monitoring-buoy"><span>⌁</span><i></i><strong>${c.buoyMapLabel}</strong><small>${c.buoySending}</small></div><div class="quiet-monitor"><span>◎</span><small>${c.musselQuietLabel}</small></div>`;
-    return `<div class="mission-map" data-map><div class="map-land north"></div><div class="map-land south"></div><div class="map-river"></div><svg class="survey-routes" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">${routes}</svg>${telemetry}<span class="map-current m1">›</span><span class="map-current m2">›</span>${["RIV","RES","HAR","OFF"].map(id => {
+    const mapArt = `<svg class="map-illustration" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+      <defs><pattern id="chart-grid" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M70 0H0V70"/></pattern></defs>
+      <rect class="chart-grid" width="1000" height="700"/>
+      <g class="water-contours"><path d="M440 245c85-62 204-62 280-4s72 131-18 176-223 31-310-26"/><path d="M45 420c116-65 236-43 293 25s18 132-96 158"/><path d="M485 610c102-52 215-46 318 14"/></g>
+      <path class="coast north-coast" d="M-30-20h535c-17 55-41 83-73 108-41 32-25 74-65 109-40 36-86 18-133 52-72 51-183 40-264 2z"/>
+      <path class="coast reserve-island" d="M684 72c42-42 138-45 197-8 50 31 56 89 22 130-38 47-127 66-192 31-57-31-68-108-27-153z"/>
+      <path class="coast south-coast" d="M525 720c-11-82 18-151 73-190 65-46 131-30 197-60 76-34 167-19 235 30v220z"/>
+      <path class="coast offshore-islet" d="M60 531c29-39 98-58 149-31 44 24 49 75 16 108-39 40-120 42-161 5-25-23-27-53-4-82z"/>
+      <path class="river-bank" d="M321-12c-6 58-5 105 18 143 12 21 14 47 7 75"/>
+      <path class="river-water" d="M321-12c-6 58-5 105 18 143 12 21 14 47 7 75"/>
+      <g class="map-doodle station-doodle" transform="translate(80 74)"><path d="M0 32h112M15 32V9h55v23M79 32V0h20v32"/><path d="M25 9V0h35v9"/></g>
+      <g class="map-doodle forest-doodle" transform="translate(735 92)"><path d="M15 48V31m34 17V23m38 25V28"/><circle cx="15" cy="20" r="19"/><circle cx="49" cy="13" r="23"/><circle cx="87" cy="17" r="20"/></g>
+      <g class="map-doodle harbour-doodle" transform="translate(690 557)"><path d="M0 55h116M18 55V15h72v40M33 15V0m42 15V0M14 30h80"/><path d="M112 18v37m0-37 20 15"/></g>
+      <g class="map-doodle lighthouse-doodle" transform="translate(85 570)"><path d="M18 54h54L63 9H27zM23 9h44M31 0h28v9"/><path d="M0 54h92"/></g>
+      <g class="reef-doodle" transform="translate(445 510)"><path d="M0 30c18-27 36-27 54 0s36 27 54 0 36-27 54 0"/><path d="M25 55c18-27 36-27 54 0s36 27 54 0"/></g>
+      <g class="wave-doodles"><path d="M495 170q18-16 36 0t36 0M520 200q18-16 36 0t36 0M280 575q18-16 36 0t36 0M865 365q18-16 36 0t36 0"/></g>
+    </svg>`;
+    return `<div class="mission-map" data-map>${mapArt}<div class="map-board-title"><strong>${c.mapRegionTitle}</strong><small>${c.mapRegionSubtitle}</small></div><div class="map-compass" aria-hidden="true"><b>N</b><span>✦</span></div><svg class="survey-routes" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">${routes}</svg>${telemetry}<span class="map-current m1">›</span><span class="map-current m2">›</span>${["RIV","RES","HAR","OFF"].map(id => {
       const isDone = deployed.includes(id); const expected = expectedIndex === 0 ? id === "RIV" : expectedIndex === 1 ? id === "RES" : expectedIndex === 2 ? ["HAR","OFF"].includes(id) : false;
       const result = state.results.find(item => item.id === id); const placed = state.evidencePlaced.includes(id);
       const dropTarget = mode === "evidence" && id === firstUnplaced;
@@ -331,7 +350,7 @@
   function evidenceCard(item) {
     const c = copy(); const placed = state.evidencePlaced.includes(item.id);
     const firstUnplaced = state.results.find(result => !state.evidencePlaced.includes(result.id))?.id;
-    return `<button class="evidence-file ${placed ? "placed" : ""} ${!placed && firstUnplaced === item.id ? "next-target" : ""}" data-action="place-evidence" data-site="${item.id}" draggable="${!placed}" ${placed?"disabled":""}><span class="file-clip"></span><header><small>${c.evidenceFile}</small><b>AM-${item.id}</b></header><div class="file-place"><span>${loc(item.id)?.icon}</span><strong>${locName(item.id)}</strong></div><div class="file-result"><small>${c.evidenceStamp}</small>${renderSignalBlocks(item.level)}<b>${signalText(item.level)}</b></div><i>${placed?"✓":"↗"}</i></button>`;
+    return `<button class="evidence-file ${placed ? "placed" : ""} ${!placed && firstUnplaced === item.id ? "next-target" : ""}" data-action="place-evidence" data-site="${item.id}" draggable="false" ${placed?"disabled":""}><span class="file-clip"></span><header><small>${c.evidenceFile}</small><b>AM-${item.id}</b></header><div class="file-place"><span>${loc(item.id)?.icon}</span><strong>${locName(item.id)}</strong></div><div class="file-result"><small>${c.evidenceStamp}</small>${renderSignalBlocks(item.level)}<b>${signalText(item.level)}</b></div><i>${placed?"✓":"↗"}</i></button>`;
   }
   function renderEvidence() {
     const c = copy(); const allPlaced = state.evidencePlaced.length >= 3;
@@ -579,8 +598,9 @@
   app.addEventListener("pointerdown", event => {
     const evidence = event.target.closest(".evidence-file:not(:disabled)");
     if (evidence) {
-      event.preventDefault(); pointerDrag={x:event.clientX,y:event.clientY,element:evidence,site:evidence.dataset.site,pointerId:event.pointerId,moved:false};
-      evidence.classList.add("is-pointer-dragging"); evidence.setPointerCapture?.(event.pointerId); return;
+      const rect=evidence.getBoundingClientRect();const ghost=evidence.cloneNode(true);ghost.disabled=true;ghost.classList.remove("next-target","is-pointer-dragging");ghost.classList.add("evidence-drag-ghost");ghost.style.left=`${rect.left}px`;ghost.style.top=`${rect.top}px`;ghost.style.width=`${rect.width}px`;ghost.style.height=`${rect.height}px`;document.body.appendChild(ghost);
+      pointerDrag={x:event.clientX,y:event.clientY,element:evidence,ghost,site:evidence.dataset.site,pointerId:event.pointerId,moved:false};
+      evidence.classList.add("drag-source-active");document.body.classList.add("is-evidence-dragging");evidence.setPointerCapture?.(event.pointerId); return;
     }
     const lens = event.target.closest("[data-lens]"); if (!lens || state.lensFound) return;
     lensDrag = { x:event.clientX, y:event.clientY, element:lens, moved:false }; lens.setPointerCapture?.(event.pointerId);
@@ -588,18 +608,18 @@
   app.addEventListener("pointermove", event => {
     if (pointerDrag) {
       event.preventDefault(); const dx=event.clientX-pointerDrag.x;const dy=event.clientY-pointerDrag.y;if(Math.abs(dx)+Math.abs(dy)>10)pointerDrag.moved=true;
-      pointerDrag.element.style.transform=`translate3d(${dx}px,${dy}px,0) rotate(0deg) scale(1.04)`; return;
+      pointerDrag.ghost.style.transform=`translate3d(${dx}px,${dy}px,0) rotate(-1deg) scale(1.04)`; return;
     }
     if (!lensDrag) return; const dx=event.clientX-lensDrag.x; const dy=event.clientY-lensDrag.y; if(Math.abs(dx)+Math.abs(dy)>12) lensDrag.moved=true; lensDrag.element.style.transform=`translate(${dx}px,${dy}px)`;
   });
   app.addEventListener("pointerup", event => {
     if (pointerDrag) {
-      const drag=pointerDrag;pointerDrag=null;drag.element.releasePointerCapture?.(drag.pointerId);drag.element.classList.remove("is-pointer-dragging");drag.element.style.transform="";
-      if(drag.moved){suppressClickUntil=Date.now()+450;const target=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-drop="evidence"]');if(target?.dataset.site===drag.site)placeEvidence(drag.site);} return;
+      const drag=pointerDrag;pointerDrag=null;const target=[...document.elementsFromPoint(event.clientX,event.clientY)].map(node=>node.closest?.('[data-drop="evidence"]')).find(Boolean);drag.element.releasePointerCapture?.(drag.pointerId);drag.element.classList.remove("drag-source-active");drag.ghost.remove();document.body.classList.remove("is-evidence-dragging");
+      if(drag.moved){suppressClickUntil=Date.now()+450;if(target?.dataset.site===drag.site)placeEvidence(drag.site);} return;
     }
     if (!lensDrag) return; const found=lensDrag.moved; lensDrag=null; if(found){state.lensFound=true;state.knowledgePage=0;state.knowledgeVisited=[0];persist();render();speak();}
   });
-  app.addEventListener("pointercancel", () => { if(!pointerDrag)return;pointerDrag.element.classList.remove("is-pointer-dragging");pointerDrag.element.style.transform="";pointerDrag=null; });
+  app.addEventListener("pointercancel", () => { if(!pointerDrag)return;pointerDrag.element.classList.remove("drag-source-active");pointerDrag.ghost?.remove();document.body.classList.remove("is-evidence-dragging");pointerDrag=null; });
   app.addEventListener("dragstart", event => {
     const part=event.target.closest("[data-part]"); const evidence=event.target.closest(".evidence-file");
     dragPayload = part ? {type:"part",value:Number(part.dataset.part)} : evidence ? {type:"evidence",value:evidence.dataset.site} : null;
