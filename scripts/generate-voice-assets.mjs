@@ -87,7 +87,14 @@ function readCopyObject(source, name) {
   return result;
 }
 
-const forceKeys = new Set(process.argv.includes("--refresh-ending") ? ["completeTitle", "completeLead"] : []);
+const forceKeys = new Set([
+  ...(process.argv.includes("--refresh-ending") ? ["completeTitle", "completeLead"] : []),
+  ...(process.argv.includes("--refresh-expansion") ? [
+    "plumeTitle", "plumeLead", "plumeGood", "plumeWrong",
+    "coopTitle", "coopLead", "coopGood", "coopWrong",
+    "puzzleTitle", "puzzleLead", "puzzleGood", "puzzleBad"
+  ] : [])
+]);
 
 async function generateOne(locale, key, text, voice) {
   const folder = path.join(outRoot, locale);
