@@ -4,8 +4,8 @@
   const { strings, locations } = window.GAME_DATA;
   const app = document.getElementById("app");
   const scienceDialog = document.getElementById("science-dialog");
-  const STORAGE_KEY = "artificial-mussel-preferences-v10";
-  const SCENES = ["HOME", "ALERT", "WHY", "LENS", "BUILD", "FLOW", "DEPLOY", "TIME", "LAB", "EVIDENCE", "DECISION", "COMPLETE"];
+  const STORAGE_KEY = "artificial-mussel-preferences-v11";
+  const SCENES = ["HOME", "ALERT", "WHY", "LENS", "BUILD", "FLOW", "DEPLOY", "TIME", "LAB", "EVIDENCE", "DECISION", "EXPAND", "PLUME", "COOP", "PUZZLE", "COMPLETE"];
   let timer = null;
   let speechRun = 0;
   let speechVoices = [];
@@ -54,7 +54,7 @@
 
   Object.assign(HANT, {
     resume: "",
-    progress: "任務進度", stageKnow: "認識", stageBuild: "製作", stageMonitor: "監測", stageAnalyse: "分析", stageDecide: "決定",
+    progress: "任務進度", stageKnow: "認識", stageBuild: "製作", stageMonitor: "監測", stageAnalyse: "分析", stageDecide: "擴展",
     sampleProgress: "樣本 {n}/3", returnHome: "回到標題", homeConfirm: "確定回到標題頁嗎？本次任務進度會清除。",
     lensMission: "先找出看不見的海水線索", metalScanPrompt: "按下 3 種金屬，觀看它們在生物體內可能造成的影響。",
     impactDemo: "動畫放大示意", impactPb1: "鉛進入水生生物體內", impactPb2: "過量時，活動和生長可能受影響", impactHg1: "汞由浮游生物進入小魚", impactHg2: "沿食物網累積，可能影響神經系統", impactCd1: "鎘在長期接觸中累積", impactCd2: "過量時，發育和繁殖可能受影響",
@@ -98,12 +98,17 @@
     priorityTitle: "分析結果出來了！按訊號由高至低安排深入調查",
     priorityPrompt: "這些是回收後由實驗室量出的結果，不是人工青口在海中發出的警報。先點最高，再點次高。",
     priorityProgress: "已安排 {n}/3", priorityCorrect: "判斷正確！下一個地點是哪裡？", priorityWrong: "先比較尚未安排地點的訊號格，選擇最高的一個。",
-    priorityDone: "三個地點已排好次序。現在決定怎樣部署下一輪，才不會失去比較。", followupTitle: "選擇下一輪深入調查方案"
+    priorityDone: "三個地點已排好次序。現在決定怎樣部署下一輪，才不會失去比較。", followupTitle: "選擇下一輪深入調查方案",
+    regionProgress: "新海域 {n}/3", expandName: "群島監測網", expandMission: "從藍灣擴展到三個新海域", expandTitle: "原來藍灣只是群島的一小部分", expandLead: "河口、保護區、外海和港口都屬於藍灣海域。現在把這套方法帶到整片虛構群島。", expandZoom: "鏡頭拉遠", expandBlueBay: "藍灣海域｜已完成", expandLocked: "等待調查", expandAction: "前往第一個新海域",
+    plumeName: "污染羽流追蹤", plumeMission: "在訊號經過前安排四個監測位置", plumeTitle: "看水流，先部署再開始", plumeLead: "選四個位置：截取熱點、下游、保護區邊界和遠處比較點。人工青口只保存線索，不會清除污染。", plumeSource: "異常訊號入口", plumeProtected: "保護區邊界", plumeEvidence: "證據完整度", plumeStart: "開始模擬", plumeRetry: "重新部署", plumeRunning: "時間正在快進……", plumeGood: "四種位置都有記錄，證據可以互相比較！", plumeWrong: "線索有缺口。不要把裝置集中在同一段水流。", plumeDone: "新海域 A 已完成", plumeNext: "進入協作海域",
+    coopName: "海上協作", coopMission: "傳送訊號標記，再安排研究船部署", coopTitle: "浮標與研究船需要合作", coopLead: "先由訊號員標出兩個異常方向，再由研究船安排熱點、鄰近點和比較點。", coopSolo: "一人輪崗", coopSoloHelp: "先看雷達，再換到研究船", coopDuo: "兩人合作", coopDuoHelp: "1 號看訊號，2 號負責部署", coopSignalRole: "浮標訊號員", coopBoatRole: "研究船操作員", coopSignalHint: "找出兩個正在發光的方向", coopDeployHint: "根據標記部署三隻人工青口", coopHandoff: "傳送標記", coopCheck: "檢查部署", coopReset: "重新合作", coopGood: "合作成功！即時訊號和長期樣本接上了。", coopWrong: "還缺少熱點、鄰近點或遠處比較點。", coopDone: "新海域 B 已完成", coopNext: "打開潮流拼圖",
+    puzzleName: "潮流證據拼圖", puzzleMission: "用圖片拼出可能的訊號移動路徑", puzzleTitle: "把六塊圖像放回群島海圖", puzzleLead: "先點一塊圖，再點地圖上的形狀；也可以把圖塊拖過去。", puzzleSelected: "已選圖塊", puzzleWrong: "這塊圖的海圖位置不對，再看看水流方向。", puzzleComplete: "地圖拼好了！訊號可能由暴雨和水流帶到不同監測點。", puzzleQuestion: "下一步去哪裡收集更多證據？", puzzleUpstream: "河口上游", puzzleHarbor: "港口旁", puzzleStop: "停止調查", puzzleGood: "這是值得繼續驗證的方向，不是已證明的污染來源。", puzzleBad: "先沿訊號可能移動的方向增加監測，不能只憑一個結果結案。", puzzleDone: "三個新海域全部完成", puzzleFinish: "完成群島證據網絡",
+    completeMissionLabel: "藍灣群島監測員", completeTitle: "你建立了藍灣群島證據網絡！", completeLead: "你從藍灣出發，追蹤羽流、協作部署、拼出潮流路徑，讓每個新海域都有可比較的長期證據。"
   });
 
   Object.assign(EN, {
     resume: "",
-    progress: "Mission progress", stageKnow: "DISCOVER", stageBuild: "BUILD", stageMonitor: "MONITOR", stageAnalyse: "ANALYSE", stageDecide: "DECIDE",
+    progress: "Mission progress", stageKnow: "DISCOVER", stageBuild: "BUILD", stageMonitor: "MONITOR", stageAnalyse: "ANALYSE", stageDecide: "EXPAND",
     sampleProgress: "Samples {n}/3", returnHome: "Title page", homeConfirm: "Return to the title page? This mission progress will be cleared.",
     metalScanPrompt: "Open all three metal files and watch how they may affect living things.", impactDemo: "Magnified animation", impactPb1: "Lead enters an aquatic organism", impactPb2: "Too much may affect activity and growth", impactHg1: "Mercury moves from plankton to small fish", impactHg2: "It may build up through a food web and affect nerves", impactCd1: "Cadmium builds up during long exposure", impactCd2: "Too much may affect development and reproduction",
     radioTitle: "Artificial Mussels can also track radioactive substances", radioIntro: "Radioactive substances release radiation we cannot see, including some forms of uranium, strontium and caesium. A suitable collection material keeps their clues for specialist instruments to measure later.", radioMaterial: "Different targets need suitable materials", radioMeasure: "The Artificial Mussel collects; laboratory instruments measure", radioSafety: "A signal does not automatically mean danger. Compare standards and more evidence.", radioAction: "Open the radioactive-substance file", radioDone: "Radioactive-substance notes recorded. You can build the tool.",
@@ -144,7 +149,12 @@
     priorityTitle: "Lab results are ready! Rank sites from highest to lowest",
     priorityPrompt: "These results were measured in the laboratory after retrieval. They are not live alarms from the Artificial Mussels. Tap the highest result, then the next.",
     priorityProgress: "Ranked {n}/3", priorityCorrect: "Correct. Which site comes next?", priorityWrong: "Compare the signal blocks on the unranked sites and choose the highest one.",
-    priorityDone: "All three sites are ranked. Now plan the next deployment without losing the comparison.", followupTitle: "Choose the next investigation plan"
+    priorityDone: "All three sites are ranked. Now plan the next deployment without losing the comparison.", followupTitle: "Choose the next investigation plan",
+    regionProgress: "New regions {n}/3", expandName: "Archipelago network", expandMission: "Expand from Blue Bay to three new sea regions", expandTitle: "Blue Bay is only one small part of the archipelago", expandLead: "The river mouth, reserve, offshore and harbour are all sites inside Blue Bay. Now take the same method across the fictional archipelago.", expandZoom: "Zooming out", expandBlueBay: "BLUE BAY | COMPLETE", expandLocked: "Waiting", expandAction: "Enter the first new region",
+    plumeName: "Pollution-plume tracking", plumeMission: "Choose four monitoring positions before the signal passes", plumeTitle: "Read the current, deploy first, then run", plumeLead: "Cover the hotspot, downstream, reserve boundary and a distant comparison. Artificial Mussels keep clues; they do not remove pollution.", plumeSource: "Signal entry", plumeProtected: "Reserve boundary", plumeEvidence: "Evidence completeness", plumeStart: "Run simulation", plumeRetry: "Redeploy", plumeRunning: "Fast-forwarding time…", plumeGood: "All four kinds of position were recorded and can be compared.", plumeWrong: "The evidence has a gap. Do not cluster every device in one part of the flow.", plumeDone: "New region A complete", plumeNext: "Enter the cooperation region",
+    coopName: "Sea-team cooperation", coopMission: "Pass signal markers to the research-boat team", coopTitle: "The buoy and research boat must work together", coopLead: "The signal operator marks two unusual directions. The boat operator then chooses a hotspot, nearby site and comparison site.", coopSolo: "Solo rotation", coopSoloHelp: "Read the radar, then switch to the boat", coopDuo: "Two-player team", coopDuoHelp: "Player 1 reads signals; player 2 deploys", coopSignalRole: "Buoy signal operator", coopBoatRole: "Research-boat operator", coopSignalHint: "Find the two glowing directions", coopDeployHint: "Use the markers to deploy three devices", coopHandoff: "Send markers", coopCheck: "Check deployment", coopReset: "Try cooperation again", coopGood: "Team success! Live signals and long-term samples are connected.", coopWrong: "The plan still needs a hotspot, nearby site and distant comparison.", coopDone: "New region B complete", coopNext: "Open the current puzzle",
+    puzzleName: "Current evidence puzzle", puzzleMission: "Build a picture map of a possible signal path", puzzleTitle: "Return six picture pieces to the archipelago map", puzzleLead: "Tap a piece, then its matching map shape. You can also drag a piece.", puzzleSelected: "Piece selected", puzzleWrong: "That piece belongs elsewhere. Follow the current direction.", puzzleComplete: "Map complete! Rain and currents may have carried signals past different sites.", puzzleQuestion: "Where should we collect more evidence next?", puzzleUpstream: "Upstream", puzzleHarbor: "Beside harbour", puzzleStop: "Stop investigating", puzzleGood: "This is a direction worth testing, not a proven pollution source.", puzzleBad: "Add monitoring along the possible path; one result is not enough to close the case.", puzzleDone: "All three new regions complete", puzzleFinish: "Complete the archipelago evidence network",
+    completeMissionLabel: "Blue Bay archipelago monitor", completeTitle: "You built the Blue Bay archipelago evidence network!", completeLead: "Starting in Blue Bay, you tracked a plume, coordinated deployment and built a current-path map so every new region gained comparable long-term evidence."
   });
 
   const SIMPLIFY = [["藍","蓝"],["灣","湾"],["監","监"],["測","测"],["任","任"],["務","务"],["隻","只"],["會","会"],["記","记"],["錄","录"],["裡","里"],["幾","几"],["變","变"],["麼","么"],["這","这"],["個","个"],["觀","观"],["鏡","镜"],["線","线"],["體","体"],["鉛","铅"],["鎘","镉"],["過","过"],["時","时"],["響","响"],["組","组"],["裝","装"],["來","来"],["臺","台"],["膠","胶"],["護","护"],["蓋","盖"],["讓","让"],["進","进"],["環","环"],["發","发"],["選","选"],["標","标"],["記","记"],["開","开"],["學","学"],["圖","图"],["將","将"],["與","与"],["較","较"],["區","区"],["對","对"],["處","处"],["訊","讯"],["點","点"],["還","还"],["實","实"],["驗","验"],["結","结"],["論","论"],["轉","转"],["輪","轮"],["場","场"],["應","应"],["樣","样"],["檢","检"],["儀","仪"],["號","号"],["證","证"],["據","据"],["牆","墙"],["擇","择"],["貼","贴"],["發","发"],["現","现"],["單","单"],["獨","独"],["劃","划"],["繼","继"],["續","续"],["並","并"],["範","范"],["圍","围"],["達","达"],["執","执"],["際","际"],["準","准"],["確","确"],["報","报"],["電","电"],["覺","觉"],["離","离"],["從","从"],["聲","声"],["態","态"],["門","门"],["為","为"],["帶","带"],["啟","启"],["長","长"],["間","间"],["無","无"],["質","质"],["價","价"],["庫","库"],["屬","属"],["遊","游"],["戲","戏"],["內","内"],["專","专"],["業","业"],["壓","压"],["縮","缩"],["頁","页"],["終","终"],["調","调"],["查","查"],["寫","写"],["說","说"],["東","东"],["養","养"],["錯","错"],["潔","洁"],["況","况"],["準","准"],["備","备"],["門","门"],["稱","称"],["類","类"],["積","积"],["傷","伤"],["經","经"],["統","统"],["種","种"],["掃","扫"],["製","制"],["繁","繁"],["為","为"],["險","险"]];
@@ -166,23 +176,31 @@
   }
   function freshState(settings = {}) {
     return {
-      version: 10, scene: "HOME", history: [],
+      version: 11, scene: "HOME", history: [],
       uiLocale: settings.uiLocale || "zh-Hant", voiceLocale: settings.voiceLocale || "zh-HK", voiceMuted: Boolean(settings.voiceMuted), voiceRate: Number(settings.voiceRate) || 1,
       radioAnswered: false,
       lensFound: false, knowledgePage: 0, knowledgeVisited: [],
       buildStep: 0, componentFocus: "", componentVisited: [], deviceMark: "", flowRunning: false, flowDone: false,
       deployments: [], deploymentAnimating: "", thirdSite: "", week: 0, stormHandled: false, stormFeedback: "",
       labPhase: "sealed", batchPhase: "", results: [], evidencePlaced: [], lastEvidencePlaced: "", highestSelected: false,
-      priorityOrder: [], decision: "", feedback: "", hint: ""
+      priorityOrder: [], decision: "", feedback: "", hint: "",
+      plumePhase: "setup", plumePlacements: [], plumeComplete: false,
+      coopMode: "", coopPhase: "mode", coopSignals: [], coopDeployments: [], coopComplete: false,
+      puzzleSelected: "", puzzlePlaced: [], puzzleChoice: "", puzzleComplete: false
     };
   }
   function loadState() {
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem("artificial-mussel-preferences-v9"));
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem("artificial-mussel-preferences-v10") || localStorage.getItem("artificial-mussel-preferences-v9"));
       return freshState(saved || {});
     } catch (_) { return freshState(); }
   }
   let state = loadState();
+  const qaScene = new URLSearchParams(location.search).get("qaScene");
+  if (["127.0.0.1", "localhost"].includes(location.hostname) && SCENES.includes(qaScene)) {
+    state = freshState({ uiLocale: state.uiLocale, voiceLocale: state.voiceLocale, voiceMuted: state.voiceMuted, voiceRate: state.voiceRate });
+    state.scene = qaScene;
+  }
   function copy() { return getCopy(); }
   function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify({ uiLocale: state.uiLocale, voiceLocale: state.voiceLocale, voiceMuted: state.voiceMuted, voiceRate: state.voiceRate })); }
   function loc(id) { return locations.find(item => item.id === id); }
@@ -206,13 +224,15 @@
     const map = {
       ALERT: [c.alertName, c.alertMission], WHY: [c.whyName, c.whyMission], LENS: [c.lensName, c.lensMission], BUILD: [c.buildName, c.buildMission], FLOW: [c.flowName, c.flowMission],
       DEPLOY: [c.deployName, c.deployMission], TIME: [c.timeName, c.timeMission], LAB: [c.labName, c.labMission], EVIDENCE: [c.evidenceName, c.evidenceMission],
-      DECISION: [c.decisionName, c.decisionMission], COMPLETE: [c.completeName, c.completeMissionLabel]
+      DECISION: [c.decisionName, c.decisionMission], EXPAND: [c.expandName, c.expandMission], PLUME: [c.plumeName, c.plumeMission],
+      COOP: [c.coopName, c.coopMission], PUZZLE: [c.puzzleName, c.puzzleMission], COMPLETE: [c.completeName, c.completeMissionLabel]
     };
     return map[state.scene] || [c.title, c.subtitle];
   }
   function sampleCount() { return state.results.length; }
+  function expansionCount() { return Number(state.plumeComplete) + Number(state.coopComplete) + Number(state.puzzleChoice === "upstream"); }
   function stageIndex() {
-    const groups = [["ALERT","WHY","LENS"],["BUILD","FLOW"],["DEPLOY","TIME"],["LAB","EVIDENCE"],["DECISION","COMPLETE"]];
+    const groups = [["ALERT","WHY","LENS"],["BUILD","FLOW"],["DEPLOY","TIME"],["LAB","EVIDENCE"],["DECISION","EXPAND","PLUME","COOP","PUZZLE","COMPLETE"]];
     return Math.max(0, groups.findIndex(group => group.includes(state.scene)));
   }
 
@@ -229,14 +249,17 @@
   function renderHud() {
     const c = copy(); const [name, mission] = sceneMeta(); const currentStage = stageIndex();
     const stages = [c.stageKnow,c.stageBuild,c.stageMonitor,c.stageAnalyse,c.stageDecide];
-    return `<header class="g3-hud"><div class="g3-brand"><span class="g3-logo">◎</span><div><strong>${c.title}</strong><small>${name}</small></div></div><div class="g3-center"><div class="g3-progress" aria-label="${c.progress}">${stages.map((label,index)=>{const done=index < currentStage || state.scene === "COMPLETE" && index === currentStage;return `<div class="${done ? "done" : index === currentStage ? "current" : ""}"><span>${done ? "✓" : index + 1}</span><strong>${label}</strong></div>`;}).join("")}</div><div class="g3-mission"><span>▣</span><div><small>${c.mission}</small><strong>${mission}</strong></div></div></div><div class="g3-samples" aria-label="${format(c.sampleProgress,{n:sampleCount()})}"><small>${format(c.sampleProgress,{n:sampleCount()})}</small><div>${[0,1,2].map(i => `<span class="${i < sampleCount() ? "filled" : ""}">${i < sampleCount() ? "✓" : i + 1}</span>`).join("")}</div></div><div class="g3-tools"><button data-action="home" aria-label="${c.returnHome}">⌂</button><button data-action="back" aria-label="${c.back}">←</button><button data-action="voice-toggle" aria-label="${state.voiceMuted ? c.soundOff : c.soundOn}">${state.voiceMuted ? "🔇" : "🔊"}</button><button data-action="voice-replay" aria-label="${c.replay}">↻</button></div></header>`;
+    const expanding = ["EXPAND","PLUME","COOP","PUZZLE","COMPLETE"].includes(state.scene);
+    const count = expanding ? expansionCount() : sampleCount(); const progressText = format(expanding ? c.regionProgress : c.sampleProgress,{n:count});
+    return `<header class="g3-hud"><div class="g3-brand"><span class="g3-logo">◎</span><div><strong>${c.title}</strong><small>${name}</small></div></div><div class="g3-center"><div class="g3-progress" aria-label="${c.progress}">${stages.map((label,index)=>{const done=index < currentStage || state.scene === "COMPLETE" && index === currentStage;return `<div class="${done ? "done" : index === currentStage ? "current" : ""}"><span>${done ? "✓" : index + 1}</span><strong>${label}</strong></div>`;}).join("")}</div><div class="g3-mission"><span>▣</span><div><small>${c.mission}</small><strong>${mission}</strong></div></div></div><div class="g3-samples" aria-label="${progressText}"><small>${progressText}</small><div>${[0,1,2].map(i => `<span class="${i < count ? "filled" : ""}">${i < count ? "✓" : i + 1}</span>`).join("")}</div></div><div class="g3-tools"><button data-action="home" aria-label="${c.returnHome}">⌂</button><button data-action="back" aria-label="${c.back}">←</button><button data-action="voice-toggle" aria-label="${state.voiceMuted ? c.soundOff : c.soundOn}">${state.voiceMuted ? "🔇" : "🔊"}</button><button data-action="voice-replay" aria-label="${c.replay}">↻</button></div></header>`;
   }
 
   function renderScene() {
     switch (state.scene) {
       case "HOME": return renderHome(); case "ALERT": return renderAlert(); case "WHY": return renderWhy(); case "LENS": return renderLens(); case "BUILD": return renderBuild();
       case "FLOW": return renderFlow(); case "DEPLOY": return renderDeploy(); case "TIME": return renderTime(); case "LAB": return renderLab();
-      case "EVIDENCE": return renderEvidence(); case "DECISION": return renderDecision(); case "COMPLETE": return renderComplete(); default: return renderHome();
+      case "EVIDENCE": return renderEvidence(); case "DECISION": return renderDecision(); case "EXPAND": return renderExpand(); case "PLUME": return renderPlume();
+      case "COOP": return renderCoop(); case "PUZZLE": return renderPuzzle(); case "COMPLETE": return renderComplete(); default: return renderHome();
     }
   }
   function speechLine(key, text, tag = "p") { return `<${tag} class="speech-line" data-speech="${key}">${text}</${tag}>`; }
@@ -366,8 +389,65 @@
       return `<button class="priority-result ${selected ? "ranked" : ""}" style="--pop:${index}" data-action="choose-priority" data-site="${item.id}" ${selected ? "disabled" : ""}><span class="priority-rank">${selected ? selectedIndex + 1 : "!"}</span><span class="priority-icon">${loc(item.id)?.icon}</span><strong>${locName(item.id)}</strong>${renderSignalBlocks(item.level)}<small>${signalText(item.level)}</small></button>`;
     }).join("");
     const rankingPanel = `<div class="priority-game"><div class="priority-radar"><div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-sweep"></div>${resultButtons}</div><div class="priority-copy">${speechLine("priority-title",c.priorityTitle,"h2")}${speechLine("priority-prompt",c.priorityPrompt)}<div class="priority-progress">${format(c.priorityProgress,{n:ranked.length})}<span>${[0,1,2].map(i=>`<i class="${i<ranked.length?"done":""}">${i<ranked.length?"✓":i+1}</i>`).join("")}</span></div>${state.feedback ? `<div class="coach-hint ${state.feedback === c.priorityWrong ? "" : "good"}" data-feedback>${state.feedback}</div>` : ""}</div></div>`;
-    const planPanel = `<div class="evidence-board priority-summary"><h2>${c.priorityDone}</h2><div class="ranked-results">${ranked.map((id,index)=>{const item=state.results.find(result=>result.id===id);return `<article><b>${index+1}</b><span>${loc(id)?.icon}</span><strong>${locName(id)}</strong>${renderSignalBlocks(item?.level||1)}<small>${signalText(item?.level||1)}</small></article>`;}).join("")}</div><div class="known-unknown"><article><span>✓</span><div><small>${c.known}</small><strong>${c.knownText}</strong></div></article><article><span>?</span><div><small>${c.unknown}</small><strong>${c.unknownText}</strong></div></article></div></div><div class="plan-cards"><div class="plan-prompt speech-line" data-speech="plan">${c.followupTitle}</div><div class="plan-choice-group next-target-group"><button data-action="choose-plan" data-value="declare" class="${state.decision==="declare"?"selected wrong":""}"><span>A</span><strong>${c.decisionDeclare}</strong></button><button data-action="choose-plan" data-value="more" class="${state.decision==="more"?"selected good":""}"><span>B</span><strong>${recommended}</strong></button><button data-action="choose-plan" data-value="stop" class="${state.decision==="stop"?"selected wrong":""}"><span>C</span><strong>${c.decisionStop}</strong></button></div>${state.feedback ? `<div class="coach-hint ${state.decision === "more" ? "good" : ""}" data-feedback>${state.feedback}</div>` : ""}${state.decision === "more" ? `<button class="game-button primary next-target" data-action="goto" data-scene="COMPLETE">${c.completeMission} →</button>` : ""}</div>`;
+    const planPanel = `<div class="evidence-board priority-summary"><h2>${c.priorityDone}</h2><div class="ranked-results">${ranked.map((id,index)=>{const item=state.results.find(result=>result.id===id);return `<article><b>${index+1}</b><span>${loc(id)?.icon}</span><strong>${locName(id)}</strong>${renderSignalBlocks(item?.level||1)}<small>${signalText(item?.level||1)}</small></article>`;}).join("")}</div><div class="known-unknown"><article><span>✓</span><div><small>${c.known}</small><strong>${c.knownText}</strong></div></article><article><span>?</span><div><small>${c.unknown}</small><strong>${c.unknownText}</strong></div></article></div></div><div class="plan-cards"><div class="plan-prompt speech-line" data-speech="plan">${c.followupTitle}</div><div class="plan-choice-group next-target-group"><button data-action="choose-plan" data-value="declare" class="${state.decision==="declare"?"selected wrong":""}"><span>A</span><strong>${c.decisionDeclare}</strong></button><button data-action="choose-plan" data-value="more" class="${state.decision==="more"?"selected good":""}"><span>B</span><strong>${recommended}</strong></button><button data-action="choose-plan" data-value="stop" class="${state.decision==="stop"?"selected wrong":""}"><span>C</span><strong>${c.decisionStop}</strong></button></div>${state.feedback ? `<div class="coach-hint ${state.decision === "more" ? "good" : ""}" data-feedback>${state.feedback}</div>` : ""}${state.decision === "more" ? `<button class="game-button primary next-target" data-action="goto" data-scene="EXPAND">${c.completeMission} →</button>` : ""}</div>`;
     return `<section class="decision-world v6-decision ${rankingDone ? "ranking-done" : "ranking-active"}">${rankingDone ? planPanel : rankingPanel}</section>`;
+  }
+
+  function renderRegionRibbon(active = "") {
+    const blueBayShort = state.uiLocale === "en" ? "✓ Blue Bay" : state.uiLocale === "zh-Hans" ? "✓ 蓝湾" : "✓ 藍灣";
+    const regions = [
+      { id:"A", label:"A", done:state.plumeComplete },
+      { id:"B", label:"B", done:state.coopComplete },
+      { id:"C", label:"C", done:state.puzzleChoice === "upstream" }
+    ];
+    return `<div class="region-ribbon"><span class="blue-bay-node">${blueBayShort}</span><i>→</i>${regions.map(region => `<span class="region-node ${region.done ? "done" : region.id===active ? "active" : ""}">${region.done ? "✓" : region.id}</span>`).join("<i>→</i>")}</div>`;
+  }
+
+  function renderExpand() {
+    const c = copy();
+    const siteDots = ["river","reserve","offshore","harbour"].map(name => `<i class="local-dot ${name}"></i>`).join("");
+    return `<section class="expand-world"><div class="expand-maps"><article class="local-bay-card"><header><small>01</small><strong>${c.mapRegionTitle}</strong></header><div class="local-bay-shape"><span class="local-land land-one"></span><span class="local-land land-two"></span><span class="local-water"></span>${siteDots}<b>✓</b></div><footer>${c.expandBlueBay}</footer></article><div class="zoom-bridge"><span>＋</span><strong>${c.expandZoom}</strong><i>→</i></div><article class="archipelago-card"><div class="island island-one"></div><div class="island island-two"></div><div class="island island-three"></div><div class="island island-four"></div><div class="region-cloud region-a"><span>A</span><small>${c.expandLocked}</small></div><div class="region-cloud region-b"><span>B</span><small>${c.expandLocked}</small></div><div class="region-cloud region-c"><span>C</span><small>${c.expandLocked}</small></div><div class="blue-bay-region"><span>✓</span><strong>${c.expandBlueBay}</strong><i></i><i></i><i></i><i></i></div><svg viewBox="0 0 700 430" aria-hidden="true"><path d="M195 178 C290 95 398 95 500 125 M210 205 C305 280 420 315 535 300 M205 188 C320 180 420 210 565 205"/></svg></article></div><aside class="expand-brief">${renderRegionRibbon()}${speechLine("expand-title",c.expandTitle,"h1")}${speechLine("expand-lead",c.expandLead)}<div class="expand-equation"><span>4</span><strong>${state.uiLocale === "en" ? "Blue Bay sites" : state.uiLocale === "zh-Hans" ? "蓝湾监测点" : "藍灣監測點"}</strong><i>→</i><span>1</span><strong>${state.uiLocale === "en" ? "completed region" : state.uiLocale === "zh-Hans" ? "已完成海域" : "已完成海域"}</strong><i>→</i><span>3</span><strong>${state.uiLocale === "en" ? "new regions" : state.uiLocale === "zh-Hans" ? "新海域" : "新海域"}</strong></div><button class="game-button primary next-target" data-action="goto" data-scene="PLUME" data-narration-lock>${c.expandAction} →</button></aside></section>`;
+  }
+
+  function renderPlume() {
+    const c = copy(); const selected = state.plumePlacements || []; const correct = ["A","B","D","E"];
+    const running = state.plumePhase === "running"; const done = state.plumePhase === "done";
+    const score = state.plumePhase === "setup" ? selected.length * 25 : correct.filter(id => selected.includes(id)).length * 25;
+    const zones = [
+      {id:"A",klass:"zone-a",icon:"◉"},{id:"B",klass:"zone-b",icon:"≈"},{id:"C",klass:"zone-c",icon:"↺"},{id:"D",klass:"zone-d",icon:"♧"},{id:"E",klass:"zone-e",icon:"○"}
+    ];
+    const particles = Array.from({length:18},(_,index)=>`<i style="--i:${index};--x:${12 + (index*17)%58}%"></i>`).join("");
+    return `<section class="island-game plume-game ${running ? "is-running" : ""} ${done ? "is-done" : ""}"><div class="game-map plume-map"><header><span>⚠</span><strong>${c.plumeSource}</strong></header><div class="plume-stream">${particles}</div>${zones.map(zone => `<button class="plume-zone ${zone.klass} ${selected.includes(zone.id)?"selected":""}" data-action="plume-zone" data-zone="${zone.id}" ${running||done?"disabled":""} aria-label="${zone.id}"><span>${selected.includes(zone.id) ? state.deviceMark || "◎" : zone.icon}</span><b>${zone.id}</b><i></i></button>`).join("")}<div class="protected-line"><span>♧</span>${c.plumeProtected}</div><div class="plume-legend"><span class="signal-dot"></span><small>${state.uiLocale === "en" ? "moving signal" : state.uiLocale === "zh-Hans" ? "移动讯号" : "移動訊號"}</small><span class="device-dot">◎</span><small>${state.uiLocale === "en" ? "keeps clues" : state.uiLocale === "zh-Hans" ? "保存线索" : "保存線索"}</small></div></div><aside class="island-panel">${renderRegionRibbon("A")}${speechLine("plume-title",c.plumeTitle,"h1")}${speechLine("plume-lead",c.plumeLead)}<div class="evidence-gauge"><header><strong>${c.plumeEvidence}</strong><b>${running ? "…" : `${score}%`}</b></header><div><i style="width:${running?Math.max(25,score):score}%"></i></div><span>${[0,1,2,3].map(i=>`<i class="${i<selected.length?"on":""}">${i<selected.length?"✓":i+1}</i>`).join("")}</span></div>${running ? `<div class="game-running"><span></span><strong>${c.plumeRunning}</strong></div>` : ""}${state.feedback ? `<div class="coach-hint ${done?"good":""}" data-feedback>${state.feedback}</div>` : ""}<div class="island-actions">${state.plumePhase === "review" ? `<button class="game-button secondary" data-action="plume-retry">${c.plumeRetry}</button>` : ""}${state.plumePhase === "setup" ? `<button class="game-button primary" data-action="plume-start" ${selected.length!==4?"disabled":""}>${c.plumeStart} →</button>` : ""}${done ? `<div class="region-complete">✓ ${c.plumeDone}</div><button class="game-button primary next-target" data-action="goto" data-scene="COOP">${c.plumeNext} →</button>` : ""}</div></aside></section>`;
+  }
+
+  function renderCoop() {
+    const c = copy();
+    if (!state.coopMode) return `<section class="coop-mode-screen"><div class="coop-hero"><div class="buoy-console"><span>⌁</span><i></i><i></i></div><div class="handoff-beam">···➜</div><div class="boat-console"><span>🚤</span><i>◎ ◎ ◎</i></div></div>${speechLine("coop-title",c.coopTitle,"h1")}${speechLine("coop-lead",c.coopLead)}<div class="mode-cards"><button data-action="coop-mode" data-mode="solo"><span>👤</span><strong>${c.coopSolo}</strong><small>${c.coopSoloHelp}</small></button><button data-action="coop-mode" data-mode="duo"><span>👥</span><strong>${c.coopDuo}</strong><small>${c.coopDuoHelp}</small></button></div></section>`;
+    const signalPhase = state.coopPhase === "signal"; const deployPhase = state.coopPhase === "deploy"; const done = state.coopPhase === "done";
+    const directions = [
+      {id:"N",klass:"north",icon:"▲"},{id:"E",klass:"east",icon:"▶"},{id:"S",klass:"south",icon:"▼"},{id:"W",klass:"west",icon:"◀"}
+    ];
+    return `<section class="coop-game ${state.coopMode} phase-${state.coopPhase}"><div class="coop-board"><article class="signal-station ${signalPhase?"active":""}"><header><span>${state.coopMode==="duo"?"1":"↺"}</span><div><strong>${c.coopSignalRole}</strong><small>${c.coopSignalHint}</small></div></header><div class="radar-screen"><i class="radar-sweep"></i><i class="ring one"></i><i class="ring two"></i>${directions.map(dir=>`<button class="radar-target ${dir.klass} ${["N","E"].includes(dir.id)?"pulsing":""} ${state.coopSignals.includes(dir.id)?"marked":""}" data-action="coop-signal" data-direction="${dir.id}" ${!signalPhase?"disabled":""}><span>${dir.icon}</span><b>${state.coopSignals.includes(dir.id)?"📍":""}</b></button>`).join("")}</div>${signalPhase ? `<button class="game-button primary" data-action="coop-handoff" ${state.coopSignals.length!==2?"disabled":""}>${c.coopHandoff} →</button>` : `<div class="handoff-status">${state.coopSignals.map(id=>`<span>📍 ${id}</span>`).join("")}</div>`}</article><div class="coop-transfer"><span>)))</span><i>→</i></div><article class="boat-station ${deployPhase||done?"active":""}"><header><span>${state.coopMode==="duo"?"2":"↺"}</span><div><strong>${c.coopBoatRole}</strong><small>${c.coopDeployHint}</small></div></header><div class="deployment-sea"><div class="mini-island"></div><div class="signal-pin pin-n">${state.coopSignals.includes("N")?"📍":""}</div><div class="signal-pin pin-e">${state.coopSignals.includes("E")?"📍":""}</div>${directions.map(dir=>`<button class="deploy-point ${dir.klass} ${state.coopDeployments.includes(dir.id)?"selected":""}" data-action="coop-deploy" data-direction="${dir.id}" ${!deployPhase?"disabled":""}><span>${state.coopDeployments.includes(dir.id)?state.deviceMark||"◎":dir.icon}</span><b>${dir.id}</b></button>`).join("")}<span class="research-boat">🚤</span></div>${deployPhase ? `<button class="game-button primary" data-action="coop-check" ${state.coopDeployments.length!==3?"disabled":""}>${c.coopCheck} →</button>` : ""}</article></div><aside class="coop-side">${renderRegionRibbon("B")}${state.feedback?`<div class="coach-hint ${done?"good":""}" data-feedback>${state.feedback}</div>`:""}${state.coopPhase === "review" ? `<button class="game-button secondary" data-action="coop-reset">${c.coopReset}</button>` : ""}${done ? `<div class="region-complete">✓ ${c.coopDone}</div><button class="game-button primary next-target" data-action="goto" data-scene="PUZZLE">${c.coopNext} →</button>` : ""}</aside></section>`;
+  }
+
+  function puzzlePieces() {
+    const label = (hant,en) => state.uiLocale === "en" ? en : state.uiLocale === "zh-Hans" ? simplify(hant) : hant;
+    return [
+      {id:"storm",icon:"🌧",label:label("暴雨","RAIN")},{id:"river",icon:"〰",label:label("河口","RIVER")},{id:"current",icon:"➜",label:label("潮流","CURRENT")},
+      {id:"high",icon:"●●●",label:label("較高","HIGH")},{id:"mid",icon:"●●",label:label("中等","MID")},{id:"low",icon:"●",label:label("較低","LOW")}
+    ];
+  }
+
+  function placePuzzlePiece(piece, slot) {
+    const c = copy(); if (!piece || !slot || state.puzzlePlaced.includes(piece)) return;
+    if (piece !== slot) { state.feedback = c.puzzleWrong; persist(); render(); speakFeedback(state.feedback); return; }
+    state.puzzlePlaced.push(piece); state.puzzleSelected = ""; state.feedback = ""; if (state.puzzlePlaced.length >= puzzlePieces().length) state.puzzleComplete = true; persist(); render();
+  }
+
+  function renderPuzzle() {
+    const c = copy(); const pieces = puzzlePieces(); const placed = state.puzzlePlaced || []; const complete = state.puzzleComplete;
+    const pieceMarkup = piece => `<span class="piece-icon">${piece.icon}</span><strong>${piece.label}</strong>`;
+    return `<section class="puzzle-game ${complete?"is-complete":""}"><div class="puzzle-map"><div class="map-land land-left"></div><div class="map-land land-right"></div><div class="map-river"></div><div class="signal-path"></div>${pieces.map((piece,index)=>`<button class="puzzle-slot slot-${piece.id} ${placed.includes(piece.id)?"filled":""}" data-action="puzzle-slot" data-piece="${piece.id}" data-drop="puzzle" style="--slot:${index}" aria-label="${piece.label}">${placed.includes(piece.id)?pieceMarkup(piece):`<span>${index+1}</span>`}</button>`).join("")}<span class="map-caption">${complete?"✓":"?"}</span></div><aside class="puzzle-panel">${renderRegionRibbon("C")}${speechLine("puzzle-title",c.puzzleTitle,"h1")}${speechLine("puzzle-lead",c.puzzleLead)}<div class="puzzle-tray">${pieces.filter(piece=>!placed.includes(piece.id)).map(piece=>`<button class="puzzle-piece ${state.puzzleSelected===piece.id?"selected":""}" data-action="puzzle-piece" data-piece="${piece.id}" draggable="true">${pieceMarkup(piece)}</button>`).join("")}${placed.length===pieces.length?`<div class="puzzle-built">✓ ${c.puzzleComplete}</div>`:""}</div>${state.puzzleSelected?`<div class="selected-piece">${c.puzzleSelected}：${pieces.find(piece=>piece.id===state.puzzleSelected)?.label}</div>`:""}${state.feedback?`<div class="coach-hint ${state.puzzleChoice==="upstream"?"good":""}" data-feedback>${state.feedback}</div>`:""}${complete?`<div class="puzzle-decision"><strong>${c.puzzleQuestion}</strong><div><button data-action="puzzle-choice" data-value="upstream" class="${state.puzzleChoice==="upstream"?"chosen good":""}"><span>🔎</span>${c.puzzleUpstream}</button><button data-action="puzzle-choice" data-value="harbor" class="${state.puzzleChoice==="harbor"?"chosen wrong":""}"><span>⚓</span>${c.puzzleHarbor}</button><button data-action="puzzle-choice" data-value="stop" class="${state.puzzleChoice==="stop"?"chosen wrong":""}"><span>■</span>${c.puzzleStop}</button></div></div>`:""}${state.puzzleChoice==="upstream"?`<div class="region-complete">✓ ${c.puzzleDone}</div><button class="game-button primary next-target" data-action="goto" data-scene="COMPLETE">${c.puzzleFinish} →</button>`:""}</aside></section>`;
   }
 
   function renderComplete() {
@@ -395,6 +475,10 @@
     if (state.scene === "LAB") return [{key:"lab",audioKey:"labTitle",text:c.labTitle}];
     if (state.scene === "EVIDENCE") { const key=state.evidencePlaced.length >= 3 ? "chooseHighest" : "evidenceTitle"; return [{key:"evidence",audioKey:key,text:c[key]}]; }
     if (state.scene === "DECISION") return state.priorityOrder.length >= state.results.length ? [{key:"plan",audioKey:"followupTitle",text:c.followupTitle}] : [{key:"priority-title",audioKey:"priorityTitle",text:c.priorityTitle},{key:"priority-prompt",audioKey:"priorityPrompt",text:c.priorityPrompt}];
+    if (state.scene === "EXPAND") return [{key:"expand-title",audioKey:"expandTitle",text:c.expandTitle},{key:"expand-lead",audioKey:"expandLead",text:c.expandLead}];
+    if (state.scene === "PLUME" && state.plumePhase === "setup") return [{key:"plume-title",audioKey:"plumeTitle",text:c.plumeTitle},{key:"plume-lead",audioKey:"plumeLead",text:c.plumeLead}];
+    if (state.scene === "COOP" && !state.coopMode) return [{key:"coop-title",audioKey:"coopTitle",text:c.coopTitle},{key:"coop-lead",audioKey:"coopLead",text:c.coopLead}];
+    if (state.scene === "PUZZLE" && !state.puzzleComplete) return [{key:"puzzle-title",audioKey:"puzzleTitle",text:c.puzzleTitle},{key:"puzzle-lead",audioKey:"puzzleLead",text:c.puzzleLead}];
     if (state.scene === "COMPLETE") return [{key:"complete-title",audioKey:"completeTitle",text:c.completeTitle},{key:"complete-lead",audioKey:"completeLead",text:c.completeLead}];
     return [];
   }
@@ -516,8 +600,9 @@
     next();
   }
   function speakFeedback(text, audioKey = "") { speak([{key:"feedback",audioKey,text}], true); }
-  function go(scene, record = true) { if (!SCENES.includes(scene)) return; cancelSpeech(true); if (record && state.scene !== scene) state.history = [...state.history,state.scene].slice(-20); state.scene = scene; state.hint = ""; state.feedback = ""; persist(); render(); speak(); }
-  function back() { cancelSpeech(true); const history = [...state.history]; const previous = history.pop() || "HOME"; state.history = history; state.scene = previous; persist(); render(); }
+  function clearGameTimer() { if (timer) clearTimeout(timer); timer = null; }
+  function go(scene, record = true) { if (!SCENES.includes(scene)) return; clearGameTimer(); cancelSpeech(true); if (record && state.scene !== scene) state.history = [...state.history,state.scene].slice(-20); state.scene = scene; state.hint = ""; state.feedback = ""; persist(); render(); speak(); }
+  function back() { clearGameTimer(); cancelSpeech(true); const history = [...state.history]; const previous = history.pop() || "HOME"; state.history = history; state.scene = previous; persist(); render(); }
   function installPart(index) {
     const c = copy();
     if (index !== state.buildStep) { state.hint = c.wrongPart; persist(); render(); speakFeedback(state.hint,"wrongPart"); return; }
@@ -550,6 +635,15 @@
     if (!site || state.evidencePlaced.includes(site)) return;
     state.evidencePlaced.push(site); state.lastEvidencePlaced = site; persist(); render();
     timer = setTimeout(() => { state.lastEvidencePlaced = ""; render(); },900);
+  }
+  function startPlume() {
+    if (state.plumePlacements.length !== 4 || state.plumePhase === "running") return;
+    const c = copy(); state.plumePhase = "running"; state.feedback = ""; render();
+    timer = setTimeout(() => {
+      const good = ["A","B","D","E"].every(id => state.plumePlacements.includes(id));
+      const feedbackKey = good ? "plumeGood" : "plumeWrong";
+      state.plumePhase = good ? "done" : "review"; state.plumeComplete = good; state.feedback = c[feedbackKey]; persist(); render(); speakFeedback(state.feedback, feedbackKey);
+    },5200);
   }
   function openScience() {
     const c = copy(); scienceDialog.innerHTML = `<header><span>📖</span><div><small>${c.realPhoto}</small><h2>${c.scienceTitle}</h2></div><button data-action="close-science" aria-label="Close">×</button></header><div class="science-content"><img src="assets/artificial-mussel-structure.jpg" alt="Artificial Mussel structure"><div><p>${c.scienceBody}</p><div class="science-note metal-note">${c.scienceMetal}</div><div class="science-note radio-note">☢ ${c.scienceRadio}</div><div class="science-note">${c.scienceBoundary}</div></div></div>`; scienceDialog.showModal();
@@ -590,6 +684,18 @@
     if (action === "select-highest") { const good=button.dataset.site==="RIV";if(good){state.highestSelected=true;state.hint=c.highestGood;}else state.hint=c.highestWrong;persist();render();speakFeedback(state.hint,good?"highestGood":"highestWrong"); }
     if (action === "choose-priority") { const ordered=[...state.results].sort((a,b)=>b.level-a.level||a.id.localeCompare(b.id));const expected=ordered[state.priorityOrder.length]?.id;let audioKey="priorityWrong";if(button.dataset.site===expected){state.priorityOrder.push(expected);const done=state.priorityOrder.length>=ordered.length;state.feedback=done?c.priorityDone:c.priorityCorrect;audioKey=done?"priorityDone":"priorityCorrect";}else state.feedback=c.priorityWrong;persist();render();speakFeedback(state.feedback,audioKey); }
     if (action === "choose-plan") { const value=button.dataset.value;state.decision=value;const audioKey=value==="more"?"decisionGood":value==="declare"?"decisionWrongDeclare":"decisionWrongStop";state.feedback=c[audioKey];persist();render();speakFeedback(state.feedback,audioKey); }
+    if (action === "plume-zone" && state.plumePhase === "setup") { const id=button.dataset.zone;const index=state.plumePlacements.indexOf(id);if(index>=0)state.plumePlacements.splice(index,1);else if(state.plumePlacements.length<4)state.plumePlacements.push(id);persist();render(); }
+    if (action === "plume-start") startPlume();
+    if (action === "plume-retry") { state.plumePhase="setup";state.plumePlacements=[];state.feedback="";persist();render(); }
+    if (action === "coop-mode") { state.coopMode=button.dataset.mode;state.coopPhase="signal";state.coopSignals=[];state.coopDeployments=[];state.feedback="";persist();render(); }
+    if (action === "coop-signal" && state.coopPhase === "signal") { const id=button.dataset.direction;const index=state.coopSignals.indexOf(id);if(index>=0)state.coopSignals.splice(index,1);else if(state.coopSignals.length<2)state.coopSignals.push(id);persist();render(); }
+    if (action === "coop-handoff" && state.coopSignals.length===2) { state.coopPhase="deploy";persist();render(); }
+    if (action === "coop-deploy" && state.coopPhase === "deploy") { const id=button.dataset.direction;const index=state.coopDeployments.indexOf(id);if(index>=0)state.coopDeployments.splice(index,1);else if(state.coopDeployments.length<3)state.coopDeployments.push(id);persist();render(); }
+    if (action === "coop-check" && state.coopDeployments.length===3) { const good=["N","E"].every(id=>state.coopSignals.includes(id))&&["N","E","W"].every(id=>state.coopDeployments.includes(id));const feedbackKey=good?"coopGood":"coopWrong";state.coopPhase=good?"done":"review";state.coopComplete=good;state.feedback=c[feedbackKey];persist();render();speakFeedback(state.feedback,feedbackKey); }
+    if (action === "coop-reset") { state.coopPhase="signal";state.coopSignals=[];state.coopDeployments=[];state.feedback="";persist();render(); }
+    if (action === "puzzle-piece") { state.puzzleSelected=button.dataset.piece;state.feedback="";persist();render(); }
+    if (action === "puzzle-slot") placePuzzlePiece(state.puzzleSelected,button.dataset.piece);
+    if (action === "puzzle-choice") { const value=button.dataset.value;const feedbackKey=value==="upstream"?"puzzleGood":"puzzleBad";state.puzzleChoice=value;state.feedback=c[feedbackKey];if(value==="upstream")state.puzzleComplete=true;persist();render();speakFeedback(state.feedback,feedbackKey); }
     if (action === "open-science") openScience();
     if (action === "close-science") scienceDialog.close();
     if (action === "restart") { cancelSpeech(true);state=freshState({uiLocale:state.uiLocale,voiceLocale:state.voiceLocale,voiceMuted:state.voiceMuted,voiceRate:state.voiceRate});persist();render(); }
@@ -621,8 +727,8 @@
   });
   app.addEventListener("pointercancel", () => { if(!pointerDrag)return;pointerDrag.element.classList.remove("drag-source-active");pointerDrag.ghost?.remove();document.body.classList.remove("is-evidence-dragging");pointerDrag=null; });
   app.addEventListener("dragstart", event => {
-    const part=event.target.closest("[data-part]"); const evidence=event.target.closest(".evidence-file");
-    dragPayload = part ? {type:"part",value:Number(part.dataset.part)} : evidence ? {type:"evidence",value:evidence.dataset.site} : null;
+    const part=event.target.closest("[data-part]"); const evidence=event.target.closest(".evidence-file"); const puzzle=event.target.closest(".puzzle-piece");
+    dragPayload = part ? {type:"part",value:Number(part.dataset.part)} : evidence ? {type:"evidence",value:evidence.dataset.site} : puzzle ? {type:"puzzle",value:puzzle.dataset.piece} : null;
     if(dragPayload) event.dataTransfer?.setData("text/plain",JSON.stringify(dragPayload));
   });
   app.addEventListener("dragover", event => { if(event.target.closest("[data-drop]")) event.preventDefault(); });
@@ -630,6 +736,7 @@
     const target=event.target.closest("[data-drop]"); if(!target||!dragPayload)return;event.preventDefault();
     if(target.dataset.drop==="build"&&dragPayload.type==="part")installPart(dragPayload.value);
     if(target.dataset.drop==="evidence"&&dragPayload.type==="evidence"&&dragPayload.value===target.dataset.site)placeEvidence(dragPayload.value);
+    if(target.dataset.drop==="puzzle"&&dragPayload.type==="puzzle")placePuzzlePiece(dragPayload.value,target.dataset.piece);
     dragPayload=null;
   });
   scienceDialog.addEventListener("click", event => { if(event.target===scienceDialog)scienceDialog.close(); });

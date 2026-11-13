@@ -23,6 +23,10 @@ const lineKeys = [
   "stormTitle", "stormChoiceHint",
   "labTitle", "evidenceTitle", "chooseHighest",
   "priorityTitle", "priorityPrompt", "followupTitle",
+  "expandTitle", "expandLead",
+  "plumeTitle", "plumeLead", "plumeGood", "plumeWrong",
+  "coopTitle", "coopLead", "coopGood", "coopWrong",
+  "puzzleTitle", "puzzleLead", "puzzleGood", "puzzleBad",
   "completeTitle", "completeLead",
   "wrongPart", "wrongSite", "deployed",
   "stormEarlyFeedback", "stormMoveFeedback", "stormGood",
@@ -83,13 +87,15 @@ function readCopyObject(source, name) {
   return result;
 }
 
+const forceKeys = new Set(process.argv.includes("--refresh-ending") ? ["completeTitle", "completeLead"] : []);
+
 async function generateOne(locale, key, text, voice) {
   const folder = path.join(outRoot, locale);
   const target = path.join(folder, `${key}.mp3`);
   await fs.mkdir(folder, { recursive: true });
   try {
     const stat = await fs.stat(target);
-    if (stat.size > 1024) return { key, skipped: true };
+    if (stat.size > 1024 && !forceKeys.has(key)) return { key, skipped: true };
   } catch {}
 
   let result;
