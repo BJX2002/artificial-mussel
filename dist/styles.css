@@ -1200,3 +1200,15 @@ button:disabled { cursor: default; }
   html:is(.mode-ipad,.mode-desktop) body:is(.mode-ipad,.mode-desktop) .island-panel { gap:10px; padding:16px; overflow:auto; }
   html:is(.mode-ipad,.mode-desktop) body:is(.mode-ipad,.mode-desktop) .island-panel .evidence-chain p { font-size:16px; line-height:1.4; }
 }
+
+/* Restore the four substance introductions before building the device. */
+.substance-learning .knowledge-visual { width:100%; height:clamp(200px,32vh,320px); }
+.substance-symbol { font-size:clamp(64px,8vw,110px)!important; color:var(--deep); }
+.substance-learning .knowledge-key strong { font-size:18px; line-height:1.5; }
+@media (min-width:800px) and (max-height:850px) {
+ .substance-learning { gap:24px; padding:20px 28px; }
+ .substance-learning .brief-content { padding:20px 24px; }
+ .substance-learning .brief-content h1 { font-size:28px; margin:12px 0; }
+ .substance-learning .brief-content p { font-size:19px; line-height:1.5; margin:12px 0; }
+ .substance-learning .brief-actions { margin-top:16px; gap:8px; }
+}

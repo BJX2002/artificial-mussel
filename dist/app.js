@@ -395,10 +395,9 @@
     if (!state.lensFound) {
       return `<section class="world-scene lens-world"><div class="lab-wall"></div><div class="sample-table"><div class="sample-glass"><span>${state.uiLocale === "en" ? "SEAWATER" : "海水樣本"}</span><i></i><i></i><i></i><i></i></div><button class="science-lens next-target" data-action="lens" data-lens aria-label="${c.lensAction}"><span></span></button></div>${renderMentorBubble("🔎",[c.lensHint])}<div class="touch-hint">☝ ${c.lensAction}</div></section>`;
     }
-    const page = Math.min(1,state.knowledgePage);
-    const title = page ? c.briefCollectTitle : c.briefTargetTitle;
-    const body = page ? c.briefCollectBody : c.briefTargetBody;
-    return `<section class="brief-learning"><div class="brief-illustration">${page ? renderDevice(true,3) : '<div class="brief-water">≈<span>• · •</span></div>'}<strong>${page ? c.briefCollectLabel : c.briefTargetLabel}</strong>${page ? `<div class="brief-route"><span>◎</span><i>→</i><span>🚤</span><i>→</i><span>▥</span></div>` : ""}</div><article class="brief-content"><small>${page+1} / 2</small>${speechLine("brief-title",title,"h1")}${speechLine("brief-body",body)}<div class="brief-actions">${page ? `<button class="game-button primary" data-action="goto" data-scene="BUILD">${c.toBuild} →</button><button class="game-button secondary" data-action="knowledge-prev">${c.back}</button>` : `<button class="game-button primary" data-action="knowledge-next">${c.briefNext} →</button>`}<button class="brief-optional" data-action="open-science">${c.briefOptional}</button></div></article></section>`;
+    const page = Math.min(3,state.knowledgePage);
+    const file = knowledgeFiles()[page];
+    return `<section class="brief-learning substance-learning"><div class="brief-illustration"><strong class="substance-symbol">${file.code}</strong><div class="knowledge-visual ${file.visual}" aria-hidden="true"><span class="k-particles">• • •</span><span class="k-plankton">✦</span><span class="k-fish small"></span><span class="k-fish large"></span><span class="k-shell"></span><span class="k-collector">◎</span><span class="k-arrow">→</span><span class="k-scanner">▥</span></div></div><article class="brief-content"><small>${page+1} / 4</small>${speechLine("file-title",file.title,"h1")}${speechLine("file-body",file.body)}<div class="knowledge-key">${speechLine("file-key",file.key,"strong")}</div><div class="brief-actions">${page < 3 ? `<button class="game-button primary" data-action="knowledge-next">${c.knowledgeNext} →</button>` : `<button class="game-button primary" data-action="goto" data-scene="BUILD">${c.toBuild} →</button>`}${page ? `<button class="game-button secondary" data-action="knowledge-prev">${c.knowledgePrev}</button>` : ""}<button class="brief-optional" data-action="open-science">${c.briefOptional}</button></div></article></section>`;
   }
 
   function partCard(index, icon, title, help) {
@@ -579,8 +578,10 @@
     if (state.scene === "WHY") return [{key:"why-title",audioKey:"whyTitle",text:c.whyTitle},{key:"why-intro",audioKey:"whyIntro",text:c.whyIntro},{key:"buoy-title",audioKey:"buoyRoleTitle",text:c.buoyRoleTitle},{key:"buoy-body",audioKey:"buoyRoleBody",text:c.buoyRoleBody},{key:"mussel-title",audioKey:"musselRoleTitle",text:c.musselRoleTitle},{key:"mussel-body",audioKey:"musselRoleBody",text:c.musselRoleBody},{key:"role-rule",audioKey:"roleRule",text:c.roleRule}];
     if (state.scene === "LENS") {
       if (!state.lensFound) return [{key:0,audioKey:"lensHint",text:c.lensHint}];
-      const page = Math.min(1,state.knowledgePage);
-      return [{key:"brief-title",audioKey:page?"briefCollectTitle":"briefTargetTitle",text:page?c.briefCollectTitle:c.briefTargetTitle},{key:"brief-body",audioKey:page?"briefCollectBody":"briefTargetBody",text:page?c.briefCollectBody:c.briefTargetBody}];
+      const page = Math.min(3,state.knowledgePage);
+      const file = knowledgeFiles()[page];
+      const prefix = ["filePb","fileHg","fileCd","fileRad"][page];
+      return [{key:"file-title",audioKey:prefix+"Title",text:file.title},{key:"file-body",audioKey:prefix+"Definition",text:file.body},{key:"file-key",audioKey:prefix+"Key",text:file.key}];
     }
     if (state.scene === "BUILD") return [{key:"build-title",audioKey:"buildTitle",text:c.buildTitle},{key:"build-lead",audioKey:"buildLead",text:c.buildLead}];
     if (state.scene === "FLOW") return state.flowDone ? [] : [{key:"flow-title",audioKey:"flowTitle",text:c.flowTitle},{key:"flow-water",audioKey:"flowWater",text:c.flowWater},{key:"flow-capture",audioKey:"flowCapture",text:c.flowCapture},{key:"flow-wait",audioKey:"flowWait",text:c.flowWait},{key:"flow-power",audioKey:"flowNoPower",text:c.flowNoPower}];
@@ -815,7 +816,7 @@
     if (action === "voice-toggle") { state.voiceMuted=!state.voiceMuted; persist(); cancelSpeech(true); render(); if(!state.voiceMuted) speak(); }
     if (action === "voice-replay") speak();
     if (action === "lens" && !state.lensFound && !lensDrag) { state.lensFound=true; state.knowledgePage=0; state.knowledgeVisited=[0]; persist(); render(); speak(); }
-    if (action === "knowledge-next") { state.knowledgePage=Math.min(1,state.knowledgePage+1);if(!state.knowledgeVisited.includes(state.knowledgePage))state.knowledgeVisited.push(state.knowledgePage);persist();render();speak(); }
+    if (action === "knowledge-next") { state.knowledgePage=Math.min(3,state.knowledgePage+1);if(!state.knowledgeVisited.includes(state.knowledgePage))state.knowledgeVisited.push(state.knowledgePage);persist();render();speak(); }
     if (action === "knowledge-prev") { state.knowledgePage=Math.max(0,state.knowledgePage-1);persist();render();speak(); }
     if (action === "install-part") installPart(Number(button.dataset.part));
     if (action === "component-focus") { const id=button.dataset.component;state.componentFocus=id;if(!state.componentVisited.includes(id))state.componentVisited.push(id);persist();render(); }
