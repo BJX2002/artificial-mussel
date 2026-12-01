@@ -12,6 +12,7 @@ const lineKeys = [
   "alert1", "alert2", "alertQuestion",
   "whyTitle", "whyIntro", "buoyRoleTitle", "buoyRoleBody", "musselRoleTitle", "musselRoleBody", "roleRule",
   "lensHint",
+  "briefTargetTitle", "briefTargetBody", "briefCollectTitle", "briefCollectBody",
   "filePbTitle", "filePbDefinition", "filePbKey",
   "fileHgTitle", "fileHgDefinition", "fileHgKey",
   "fileCdTitle", "fileCdDefinition", "fileCdKey",

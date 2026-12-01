@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人工青口 · 打撈試玩</title><link rel="stylesheet" href="salvage.css?v=3"></head>
+<body>
+<main>
+ <header><a href="index.html" id="home">← 主遊戲</a><span id="prototype">打撈試玩</span><nav aria-label="Language"><button data-lang="zh-Hant">繁中</button><button data-lang="zh-Hans">简中</button><button data-lang="en">EN</button></nav></header>
+ <section class="intro"><div><small id="eyebrow"></small><h1 id="title"></h1><p id="help"></p></div><strong id="count"></strong></section>
+ <div class="sea"><canvas id="sea" aria-label="打撈人工青口的海底場景"></canvas><div id="feedback" role="status" aria-live="polite"></div></div>
+ <section class="controls"><button id="left" aria-label="向左">←</button><button id="drop"></button><button id="right" aria-label="向右">→</button></section>
+ <div class="bottom"><p id="tip"></p><button id="reset"></button></div>
+ <section id="result" hidden><h2 id="result-title"></h2><p id="result-body"></p><div class="samples" id="samples"></div><button id="analyse"></button><p id="finding" role="status"></p></section>
+</main><script src="salvage.js?v=3"></script>
+</body></html>

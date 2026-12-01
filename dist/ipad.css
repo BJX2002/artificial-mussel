@@ -30,6 +30,68 @@ html.mode-ipad,body.mode-ipad { width:100%; min-height:100%; overscroll-behavior
   .mode-ipad .v6-decision,.mode-ipad .v6-complete { grid-template-columns:46% 54%; }.mode-ipad .v6-decision { padding:.55rem; }.mode-ipad .plan-choice-group button { min-height:62px; }.mode-ipad .v6-complete .mission-complete { margin:.35rem; padding:.7rem; overflow:hidden; }.mode-ipad .v6-complete .mission-complete h1 { margin:.32rem 0; font-size:1.85rem; line-height:1.05; }.mode-ipad .v6-complete .player-report { margin:.4rem 0; padding:.55rem .65rem; }.mode-ipad .v6-complete .player-report small { font-size:.65rem; }.mode-ipad .v6-complete .player-report strong { font-size:.75rem; }.mode-ipad .v6-complete .takeaways { gap:.3rem; }.mode-ipad .v6-complete .takeaways article { padding:.4rem; font-size:.63rem; }.mode-ipad .v6-complete .complete-actions { margin-top:.38rem; }
 }
 
+/* Product story stays comfortably readable in the landscape iPad preview. */
+@media (orientation:landscape) {
+  .mode-ipad .product-story { grid-template-columns:minmax(0,1.5fr) minmax(300px,.5fr); height:calc(100svh - 104px); min-height:0; gap:.5rem; padding:.5rem; overflow:hidden; }
+  .mode-ipad .story-visual { min-height:0; height:100%; border-width:5px; border-radius:23px; }
+  .mode-ipad .story-caption { height:100%; gap:.72rem; padding:1rem; border-radius:23px; }
+  .mode-ipad .story-caption h1 { font-size:1.55rem; line-height:1.12; }
+  .mode-ipad .story-caption > p { font-size:.92rem; line-height:1.48; }
+  .mode-ipad .story-progress small { font-size:.8rem; }
+  .mode-ipad .story-boundary { padding:.6rem .68rem; font-size:.78rem; }
+  .mode-ipad .story-actions .game-button { min-height:44px; padding:.45rem .65rem; font-size:.78rem; }
+  .mode-ipad .story-device { transform:scale(.76); }
+  .mode-ipad .story-bottle b { font-size:5.5rem; }.mode-ipad .story-bottle span,.mode-ipad .story-long-device > span { font-size:.82rem; }
+  .mode-ipad .story-cloud { font-size:5.8rem; }.mode-ipad .story-sample-gap { width:190px; padding:.7rem; font-size:.82rem; }
+  .mode-ipad .story-week-track small { font-size:.7rem; }.mode-ipad .story-week-track b { width:48px; height:48px; }
+  .mode-ipad .cut-cap { height:115px; }.mode-ipad .cut-tube { height:130px; }.mode-ipad .cut-collector { width:82px; height:82px; }.mode-ipad .cut-tube b { width:37px; height:37px; font-size:.72rem; }
+  .mode-ipad .story-lab-route > div { min-height:210px; padding:.6rem; font-size:.82rem; }.mode-ipad .story-boat { font-size:4.2rem; }.mode-ipad .story-lab-box > span,.mode-ipad .story-data-sheet > span { font-size:3.5rem; }
+  .mode-ipad .story-compare h2 { font-size:1.65rem; }.mode-ipad .story-results { gap:.6rem; }.mode-ipad .story-result { min-width:125px; min-height:145px; padding:.65rem; }.mode-ipad .story-result span { font-size:1rem; }
+  .mode-ipad .story-real { width:95%; height:90%; gap:.5rem 1rem; }.mode-ipad .story-real figure { max-width:400px; padding:.55rem; border-width:5px; }.mode-ipad .story-real img { max-height:285px; }.mode-ipad .story-capabilities span { padding:.4rem .58rem; font-size:.72rem; }
+}
+
+/* V8.2 expansion simplification: keep the staged interactions on one landscape screen. */
+@media (orientation:landscape) {
+  .mode-ipad .auto-decision { grid-template-columns:48% 52%; }
+  .mode-ipad .auto-summary { padding:.55rem; }
+  .mode-ipad .auto-summary > h2 { font-size:1.05rem; }
+  .mode-ipad .auto-summary > p.speech-line { margin-bottom:.4rem; padding:.45rem .55rem; font-size:.62rem; }
+  .mode-ipad .auto-results { gap:.3rem; margin:.2rem 0 .4rem; }
+  .mode-ipad .auto-result { min-height:98px; padding:.55rem; }
+  .mode-ipad .auto-result.shape-medium { min-height:86px; }
+  .mode-ipad .auto-result.shape-low { width:86px; min-height:86px; }
+  .mode-ipad .auto-result > span { font-size:1rem; }.mode-ipad .auto-result > strong,.mode-ipad .auto-result > small { font-size:.55rem; }
+  .mode-ipad .auto-result-note { margin-bottom:.35rem; font-size:.56rem; }
+
+  .mode-ipad .coop-game.simplified { grid-template-columns:minmax(0,1fr) 270px; }
+  .mode-ipad .coop-main { min-height:0; }
+  .mode-ipad .coop-stage { min-height:0; height:100%; gap:.42rem; padding:.55rem; border-radius:22px; }
+  .mode-ipad .coop-stage > header > span { flex-basis:36px; width:36px; height:36px; border-radius:11px; font-size:.78rem; }
+  .mode-ipad .coop-stage > header strong { font-size:.72rem; }.mode-ipad .coop-stage > header small { font-size:.52rem; }
+  .mode-ipad .coop-stage .radar-screen,.mode-ipad .coop-stage .deployment-sea { min-height:0; }
+  .mode-ipad .coop-stage > .game-button { min-width:210px; min-height:40px; padding:.35rem .55rem; font-size:.65rem; }
+  .mode-ipad .auto-sample { width:50px; height:50px; font-size:1rem; }.mode-ipad .auto-sample b { bottom:-14px; font-size:.5rem; }
+  .mode-ipad .auto-retrieval-boat { font-size:2rem; }
+  .mode-ipad .auto-status { min-height:38px; font-size:.58rem; }
+  .mode-ipad .coop-progress { gap:.08rem; }.mode-ipad .coop-progress > span { min-width:34px; }.mode-ipad .coop-progress b { width:28px; height:28px; font-size:.6rem; }.mode-ipad .coop-progress small { font-size:.36rem; }
+  .mode-ipad .coop-lab-visual { grid-template-columns:minmax(135px,1fr) 38px minmax(145px,1fr); min-height:0; padding:.65rem; }
+  .mode-ipad .sample-crate { gap:.25rem; padding:.65rem; border-width:4px; border-radius:18px; }.mode-ipad .sample-crate > strong { font-size:2.2rem; }.mode-ipad .sample-crate i { width:26px; height:26px; font-size:.55rem; }.mode-ipad .sample-crate small { font-size:.52rem; }
+  .mode-ipad .lab-transfer { font-size:1.8rem; }.mode-ipad .evidence-analyser { min-height:185px; border-width:6px; border-radius:22px; }.mode-ipad .evidence-analyser > strong { font-size:2.8rem; }.mode-ipad .evidence-analyser small { max-width:140px; font-size:.52rem; }
+  .mode-ipad .lab-result-row { gap:.4rem; margin:.2rem auto; }.mode-ipad .lab-result-card { width:112px; height:82px; }.mode-ipad .lab-result-card.shape-low { width:82px; }.mode-ipad .lab-result-card > b,.mode-ipad .lab-result-card > strong { font-size:.5rem; }.mode-ipad .lab-result-card > span { font-size:.6rem; }
+  .mode-ipad .evidence-message { gap:.2rem; margin:.2rem auto; padding:.5rem .6rem; }.mode-ipad .evidence-message strong { font-size:.62rem; }.mode-ipad .evidence-message p { font-size:.54rem; }
+  .mode-ipad .lab-stamp { right:4%; bottom:4%; padding:.5rem .7rem; border-width:3px; font-size:.7rem; }
+
+  .mode-ipad .puzzle-storm { top:5%; font-size:2.3rem; }.mode-ipad .puzzle-storm i { top:38px; height:18px; }
+  .mode-ipad .signal-high { left:42%; width:82px; height:66px; }.mode-ipad .signal-medium { left:63%; width:90px; height:56px; border-width:3px; }.mode-ipad .signal-low { right:4%; width:62px; height:62px; border-width:3px; }
+  .mode-ipad .flow-signal b { font-size:.52rem; }.mode-ipad .flow-signal small { font-size:.43rem; }
+  .mode-ipad .puzzle-flow-label { bottom:3%; padding:.25rem .45rem; font-size:.46rem; }
+  .mode-ipad .puzzle-map .slot-storm { top:7%; left:6%; }.mode-ipad .puzzle-map .slot-river { top:34%; left:18%; }.mode-ipad .puzzle-map .slot-current { bottom:7%; left:44%; }.mode-ipad .puzzle-map .slot-fade { right:6%; bottom:6%; }
+  .mode-ipad .puzzle-map.is-building .flow-signal { transform:scale(.76); }
+  .mode-ipad .demo-note { padding:.38rem .48rem; }.mode-ipad .demo-note strong { font-size:.58rem; }.mode-ipad .demo-note small { font-size:.48rem; }
+  .mode-ipad .demo-actions { gap:.3rem; }.mode-ipad .demo-actions .game-button { min-height:38px; padding:.3rem .4rem; font-size:.55rem; }
+  .mode-ipad .puzzle-tray.four-pieces { grid-template-columns:repeat(2,1fr); }
+}
+
 @media (orientation:portrait) {
   .mode-ipad { overflow:auto; }
   .mode-ipad .g3-screen { height:auto; overflow:visible; }
@@ -65,7 +127,79 @@ html.mode-ipad,body.mode-ipad { width:100%; min-height:100%; overscroll-behavior
 
   .mode-ipad .island-game { grid-template-columns:minmax(0,1.5fr) minmax(270px,.65fr); gap:.5rem; padding:.5rem; }.mode-ipad .game-map { min-height:0; height:100%; border-radius:24px; }.mode-ipad .island-panel { max-height:100%; gap:.42rem; padding:.65rem; overflow:hidden; border-radius:22px; }.mode-ipad .island-panel h1 { font-size:1.12rem; }.mode-ipad .island-panel > p { font-size:.6rem; line-height:1.3; }.mode-ipad .briefing-icons { gap:.28rem; }.mode-ipad .briefing-icons span { padding:.38rem; font-size:.82rem; }.mode-ipad .briefing-icons b { font-size:.52rem; }.mode-ipad .plume-zone { width:66px; height:66px; }.mode-ipad .plume-zone span { font-size:1rem; }.mode-ipad .plume-zone b { width:25px; height:25px; font-size:.62rem; }.mode-ipad .plume-legend { top:64px; right:8px; padding:.35rem; }.mode-ipad .plume-map > header { min-height:52px; }.mode-ipad .site-inspector { min-height:68px; padding:.4rem; }.mode-ipad .site-inspector > span { width:34px; height:34px; }.mode-ipad .site-inspector > strong { font-size:.55rem; }.mode-ipad .evidence-gauge { padding:.45rem; gap:.28rem; }.mode-ipad .evidence-gauge header { font-size:.65rem; }.mode-ipad .evidence-gauge > span i { width:24px; height:24px; }.mode-ipad .evidence-chain { padding:.4rem; }.mode-ipad .evidence-chain p { font-size:.5rem; }.mode-ipad .need-note { font-size:.5rem; }.mode-ipad .island-panel .game-button { min-height:42px; padding:.35rem .55rem; font-size:.66rem; }
 
-  .mode-ipad .coop-mode-screen { gap:.55rem; padding:.7rem; }.mode-ipad .coop-mode-screen h1 { font-size:1.35rem; }.mode-ipad .coop-mode-screen > p { font-size:.67rem; }.mode-ipad .coop-hero { gap:.7rem; }.mode-ipad .buoy-console,.mode-ipad .boat-console { width:128px; height:104px; border-width:5px; }.mode-ipad .tool-equation span,.mode-ipad .tool-equation i { padding:.34rem .45rem; font-size:.56rem; }.mode-ipad .mode-cards button { padding:.65rem; min-height:132px; }.mode-ipad .mode-cards span { font-size:1.55rem; }.mode-ipad .mode-cards strong { font-size:.82rem; }.mode-ipad .mode-cards small { font-size:.55rem; }.mode-ipad .coop-game { grid-template-columns:minmax(0,1fr) 260px; gap:.5rem; padding:.5rem; }.mode-ipad .coop-board { grid-template-columns:minmax(250px,1fr) 44px minmax(250px,1fr); gap:.35rem; }.mode-ipad .coop-board article { min-height:0; height:100%; gap:.4rem; padding:.55rem; border-radius:22px; }.mode-ipad .coop-board article > header > span { width:36px; height:36px; }.mode-ipad .coop-board header strong { font-size:.72rem; }.mode-ipad .coop-board header small { font-size:.52rem; }.mode-ipad .radar-screen,.mode-ipad .deployment-sea { min-height:0; }.mode-ipad .radar-target,.mode-ipad .deploy-point { width:54px; height:54px; }.mode-ipad .radar-target.north,.mode-ipad .deploy-point.north { left:calc(50% - 27px); }.mode-ipad .radar-target.east,.mode-ipad .deploy-point.east { top:calc(50% - 27px); }.mode-ipad .radar-target.south,.mode-ipad .deploy-point.south { left:calc(50% - 27px); }.mode-ipad .radar-target.west,.mode-ipad .deploy-point.west { top:calc(50% - 27px); }.mode-ipad .coop-side { gap:.4rem; padding:.6rem; overflow:hidden; }.mode-ipad .coop-side .game-button { min-height:42px; padding:.35rem; font-size:.64rem; }.mode-ipad .science-result { padding:.38rem; }.mode-ipad .science-result p { font-size:.52rem; }
+  .mode-ipad .coop-mode-screen { gap:.42rem; padding:.55rem; }.mode-ipad .coop-mode-screen h1 { font-size:1.2rem; }.mode-ipad .coop-mode-screen > p { max-width:820px; font-size:.6rem; line-height:1.3; }.mode-ipad .coop-hero { gap:.42rem; }.mode-ipad .buoy-console,.mode-ipad .boat-console,.mode-ipad .relation-hero .lab-console { width:112px; height:90px; min-height:90px; border-width:5px; }.mode-ipad .buoy-console span,.mode-ipad .boat-console span,.mode-ipad .lab-console span { font-size:1.7rem; }.mode-ipad .handoff-beam { font-size:.9rem; }.mode-ipad .briefing-details { gap:.26rem; }.mode-ipad .briefing-details article { grid-template-columns:27px 1fr; min-height:48px; gap:.3rem; padding:.32rem .38rem; }.mode-ipad .briefing-details article > span { width:26px; height:26px; font-size:.7rem; }.mode-ipad .briefing-details small { font-size:.4rem; }.mode-ipad .briefing-details strong { font-size:.49rem; line-height:1.25; }.mode-ipad .tool-equation span,.mode-ipad .tool-equation i { padding:.34rem .45rem; font-size:.56rem; }.mode-ipad .mode-cards button { padding:.65rem; min-height:132px; }.mode-ipad .mode-cards span { font-size:1.55rem; }.mode-ipad .mode-cards strong { font-size:.82rem; }.mode-ipad .mode-cards small { font-size:.55rem; }.mode-ipad .coop-game { grid-template-columns:minmax(0,1fr) 260px; gap:.5rem; padding:.5rem; }.mode-ipad .coop-board { grid-template-columns:minmax(250px,1fr) 44px minmax(250px,1fr); gap:.35rem; }.mode-ipad .coop-board article { min-height:0; height:100%; gap:.4rem; padding:.55rem; border-radius:22px; }.mode-ipad .coop-board article > header > span { width:36px; height:36px; }.mode-ipad .coop-board header strong { font-size:.72rem; }.mode-ipad .coop-board header small { font-size:.52rem; }.mode-ipad .radar-screen,.mode-ipad .deployment-sea { min-height:0; }.mode-ipad .radar-target,.mode-ipad .deploy-point { width:54px; height:54px; }.mode-ipad .radar-target.north,.mode-ipad .deploy-point.north { left:calc(50% - 27px); }.mode-ipad .radar-target.east,.mode-ipad .deploy-point.east { top:calc(50% - 27px); }.mode-ipad .radar-target.south,.mode-ipad .deploy-point.south { left:calc(50% - 27px); }.mode-ipad .radar-target.west,.mode-ipad .deploy-point.west { top:calc(50% - 27px); }.mode-ipad .coop-side { gap:.32rem; padding:.5rem; overflow:hidden; }.mode-ipad .coop-side .game-button { min-height:39px; padding:.3rem; font-size:.6rem; }.mode-ipad .mission-steps > span { width:32px; height:32px; font-size:.72rem; }.mode-ipad .mission-steps small { font-size:.31rem; }.mode-ipad .coop-analyser { gap:.3rem; padding:.38rem; }.mode-ipad .coop-analyser > div > strong { min-height:42px; }.mode-ipad .sample-vial { padding:.24rem; }.mode-ipad .coop-analyser small { font-size:.48rem; }.mode-ipad .science-result { padding:.32rem; }.mode-ipad .science-result p { font-size:.48rem; }
 
   .mode-ipad .puzzle-game { grid-template-columns:minmax(0,1.4fr) minmax(300px,.6fr); gap:.5rem; padding:.5rem; }.mode-ipad .puzzle-map { min-height:0; height:100%; border-width:6px; border-radius:24px; }.mode-ipad .puzzle-panel { max-height:100%; gap:.42rem; padding:.65rem; overflow:hidden; }.mode-ipad .puzzle-panel h1 { font-size:1.15rem; }.mode-ipad .puzzle-panel > p { font-size:.6rem; line-height:1.3; }.mode-ipad .puzzle-tray { gap:.3rem; }.mode-ipad .puzzle-piece { min-height:60px; padding:.3rem; }.mode-ipad .puzzle-piece strong { font-size:.54rem; }.mode-ipad .puzzle-slot { width:82px; min-height:62px; padding:.3rem; }.mode-ipad .puzzle-slot strong { font-size:.52rem; }.mode-ipad .puzzle-decision { gap:.3rem; }.mode-ipad .puzzle-decision button { min-height:56px; padding:.3rem; font-size:.55rem; }.mode-ipad .picture-chain { padding:.45rem; }.mode-ipad .picture-chain span { min-width:31px; min-height:31px; font-size:.65rem; }
 }
+
+/* V8.3: larger copy when the iPad layout is previewed on a desktop monitor. */
+@media (orientation:landscape) {
+  .mode-ipad .g3-brand strong { font-size:.94rem; }
+  .mode-ipad .g3-brand small { font-size:.68rem; }
+  .mode-ipad .g3-progress strong { font-size:.64rem; }
+  .mode-ipad .g3-mission small { font-size:.62rem; }
+  .mode-ipad .g3-mission strong { font-size:.84rem; }
+
+  .mode-ipad .task-strip strong { font-size:.76rem; }
+  .mode-ipad .task-strip small { font-size:.62rem; line-height:1.35; }
+  .mode-ipad .region-ribbon { font-size:.68rem; }
+  .mode-ipad .coop-stage > header strong { font-size:.82rem; }
+  .mode-ipad .coop-stage > header small { font-size:.62rem; }
+  .mode-ipad .coop-progress b { font-size:.68rem; }
+  .mode-ipad .coop-progress small { font-size:.44rem; }
+  .mode-ipad .coop-equation strong { font-size:.64rem; line-height:1.35; }
+  .mode-ipad .coop-side .coach-hint { font-size:.62rem; line-height:1.35; }
+  .mode-ipad .coop-side .region-complete { font-size:.76rem; }
+  .mode-ipad .coop-side .game-button { font-size:.68rem; }
+  .mode-ipad .lab-result-card > b,
+  .mode-ipad .lab-result-card > strong { font-size:.6rem; }
+  .mode-ipad .lab-result-card > span { font-size:.7rem; }
+  .mode-ipad .evidence-message strong { font-size:.74rem; line-height:1.35; }
+  .mode-ipad .evidence-message p { font-size:.64rem; line-height:1.4; }
+  .mode-ipad .lab-stamp { margin:.18rem 7% 0 0; padding:.55rem .75rem; font-size:.76rem; }
+
+  .mode-ipad .puzzle-panel h1 { font-size:1.25rem; }
+  .mode-ipad .puzzle-panel > p { font-size:.69rem; line-height:1.38; }
+  .mode-ipad .briefing-details small { font-size:.47rem; }
+  .mode-ipad .briefing-details strong { font-size:.57rem; line-height:1.32; }
+  .mode-ipad .demo-note strong { font-size:.66rem; }
+  .mode-ipad .demo-note small { font-size:.57rem; }
+  .mode-ipad .puzzle-piece strong { font-size:.63rem; }
+  .mode-ipad .puzzle-slot strong { font-size:.59rem; }
+  .mode-ipad .puzzle-built,
+  .mode-ipad .puzzle-panel .coach-hint { font-size:.65rem; line-height:1.38; }
+  .mode-ipad .puzzle-panel .region-complete { font-size:.76rem; }
+  .mode-ipad .puzzle-panel > .game-button { font-size:.68rem; }
+}
+/* Keep the new investigation and report readable on landscape iPad previews. */
+@media (orientation:landscape) {
+  .mode-ipad .coop-v2 { grid-template-columns:minmax(0,1.42fr) minmax(260px,.58fr); overflow:auto; }
+  .mode-ipad .coop-v2.has-map .coop-v2-main { grid-template-columns:minmax(0,1.08fr) minmax(350px,.92fr); grid-template-rows:1fr; gap:.4rem; }
+  .mode-ipad .coop-v2.no-map .coop-v2-main { display:block; }
+  .mode-ipad .coop-v2-map { min-height:0; height:100%; border-width:5px; }
+  .mode-ipad .coop-v2-choice,.mode-ipad .coop-v2-status,.mode-ipad .coop-v2-conclusion { padding:.7rem .85rem; gap:.35rem; }
+  .mode-ipad .coop-v2-choice h1,.mode-ipad .coop-v2-status h1,.mode-ipad .coop-v2-conclusion h1 { font-size:1.35rem; }
+  .mode-ipad .coop-v2-choice p,.mode-ipad .coop-v2-status p,.mode-ipad .coop-v2-conclusion p { font-size:.86rem; }
+  .mode-ipad .coop-v2-options button { min-height:68px; padding:.5rem .6rem; }
+  .mode-ipad .coop-v2-options button strong { font-size:.86rem; }.mode-ipad .coop-v2-options button small { font-size:.72rem; }
+  .mode-ipad .coop-v2-conclusion .coop-v2-options { gap:.3rem; }.mode-ipad .coop-v2-conclusion .coop-v2-options button { min-height:66px; font-size:.7rem; }
+  .mode-ipad .coop-v2-conclusion .lab-result-card { min-height:64px; }
+  .mode-ipad .investigator-report { grid-template-columns:minmax(0,1.55fr) minmax(240px,.45fr); height:calc(100svh - 104px); min-height:0; padding:.5rem; overflow:auto; }
+  .mode-ipad .report-sheet { padding:1rem 1.1rem; gap:.7rem; }.mode-ipad .report-sheet h1 { font-size:1.45rem; }.mode-ipad .report-sheet header p { font-size:.85rem; }
+  .mode-ipad .report-seal { width:47px; height:47px; font-size:1.35rem; }
+  .mode-ipad .report-grid { gap:.5rem; }.mode-ipad .report-grid article { min-height:0; padding:.6rem .75rem; gap:.25rem; }.mode-ipad .report-grid article small { font-size:.7rem; }.mode-ipad .report-grid article strong { font-size:.84rem; line-height:1.35; }
+  .mode-ipad .report-praise { padding:.65rem .8rem; }.mode-ipad .report-praise strong { font-size:.95rem; }.mode-ipad .report-praise p { font-size:.78rem; line-height:1.35; }
+  .mode-ipad .report-side { padding:.7rem; gap:.6rem; }.mode-ipad .report-badge { width:105px; height:105px; font-size:2rem; }.mode-ipad .report-badge small { font-size:.59rem; }.mode-ipad .report-side p { font-size:.69rem; }
+  .mode-ipad .product-ending .mission-complete { gap:.42rem; }.mode-ipad .product-ending .mission-complete h1 { font-size:1.18rem; }.mode-ipad .product-ending .mission-complete > p { font-size:.7rem; }
+  .mode-ipad .product-abilities { gap:.25rem; }.mode-ipad .product-abilities article { padding:.3rem .5rem; }.mode-ipad .product-abilities strong { font-size:.75rem; }.mode-ipad .product-abilities p { font-size:.64rem; }
+  .mode-ipad .product-range,.mode-ipad .team-praise { padding:.35rem .5rem; font-size:.64rem; }
+}
+.mode-ipad .scene-story { overflow:auto; }
+.mode-ipad .scene-story .product-story { display:block; height:auto; min-height:calc(100svh - 104px); overflow:visible; padding:0; }
+.mode-ipad .scene-story .story-visual { height:48svh; min-height:280px; border:0; border-radius:0; }
+.mode-ipad .scene-story .story-caption { display:grid; height:auto; padding:18px 24px; border-radius:0; }
+.mode-ipad .scene-story .story-caption h1 { font-size:25px; }
+.mode-ipad .scene-story .story-caption>p { font-size:18px; }
+.mode-ipad .scene-intro { height:auto; }
+.mode-ipad .retrieval-frame { height:calc(100svh - 104px); min-height:0; }
+.mode-ipad .scene-award { overflow:auto; }
